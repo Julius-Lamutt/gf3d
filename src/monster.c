@@ -131,6 +131,7 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 		entity_free(self);
 		return NULL;
 	}
+	ai->_active = 1;
 	ai->moveState = AIMS_IDLE;
 	ai->dir = gfc_vector3d(0, 0, 0);
 	if (gfc_strlcmp(self->name, "shooter") == 0) ai->rangeAttack = 1;
@@ -142,7 +143,7 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 		data = (MonsterData*)self->data;
 		data->health = 100;
 		data->damage = 20;
-		data->walkSpeed = 0.2;
+		data->walkSpeed = 1;
 		data->runSpeed = 0.5;
 		data->dodgeLeft = 0;
 		data->ai = ai;
@@ -170,7 +171,9 @@ static int monster_think(Entity *self)
 	if (!data->ai) return 0;
 	ai = (MonsterAI*) data->ai;
 
+	// reset velocity
 	self->velocity.x = 0;
+	self->velocity.y = 0;
 
 	// decide what to do next
 	if (ai->nextAction == AINA_ATTACK)
@@ -267,9 +270,7 @@ static void monster_move(Entity *self)
 		return;
 
 	case AIMS_WALK:
-		/*
-		self->velocity = ai->dir;
-		gfc_vector3d_scale(self->velocity, self->velocity, data->walkSpeed);*/
+		gfc_vector3d_scale(self->velocity, ai->dir, data->walkSpeed);
 		break;
 
 	case AIMS_RUN:

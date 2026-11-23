@@ -6,7 +6,6 @@
 #include "player.h"
 #include "ai.h"
 
-static void ai_close();
 static Uint8 ai_monster_can_see(MonsterAI *ai, GFC_Vector3D position, float *distance);
 static void ai_monster_chase(MonsterAI *ai, GFC_Vector3D position);
 
@@ -18,8 +17,6 @@ typedef enum
 
 typedef struct
 {
-	Uint32			alertStatus;	/**<current level AI alert status*/
-	Uint32			lastAlert;		/**<last time a monster saw the player*/
 	GFC_Vector3D	lastPosition;	/**<last known position of the player*/
 	Entity			*player;		/**<pointer to player information*/
 	Uint16			sightDistance;	/**<max distance monsters can see from*/
@@ -64,18 +61,10 @@ void ai_init()
 	level_ai.sightCone = sightCone;
 
 	// set defaults
-	level_ai.alertStatus = AIAS_IDLE;
-	level_ai.lastAlert = 0;
 	level_ai.lastPosition = gfc_vector3d(0, 0, 0);
 	
-	atexit(ai_close);
+	atexit(ai_cleanup);
 	slog("ai system initialized");
-}
-
-static void ai_close()
-{
-	memset(&level_ai, 0, sizeof(LevelAI));
-	slog("ai system closed");
 }
 
 void ai_cleanup()
@@ -86,18 +75,7 @@ void ai_cleanup()
 
 void ai_update()
 {
-	if (level_ai.alertStatus == AIAS_ALERT)
-	{
-		if (level_ai.lastAlert && SDL_GetTicks() - level_ai.lastAlert > 2000)
-		{
-			level_ai.alertStatus = AIAS_IDLE;
-		}
-	}
-}
-
-Uint32 ai_get_alert_state()
-{
-	return level_ai.alertStatus;
+	return;
 }
 
 void ai_set_player(Entity *player)
@@ -132,7 +110,7 @@ void ai_update_monster(MonsterAI *ai, GFC_Vector3D position)
 {
 	float distance;
 
-	if (!ai) return;
+	if ((!ai) || (!ai->_active)) return;
 
 	// don't do anything during an attack
 	if (SDL_GetTicks() - ai->lastAttack < 1750)
@@ -141,13 +119,9 @@ void ai_update_monster(MonsterAI *ai, GFC_Vector3D position)
 		return;
 	}
 
-	// me see player, me attack player
+	// me close to player, me attack player
 	if (ai_monster_can_see(ai, position, &distance))
 	{
-		if (level_ai.alertStatus != AIAS_ALERT) level_ai.alertStatus = AIAS_ALERT;
-
-		level_ai.lastAlert = SDL_GetTicks();
-
 		level_ai.lastPosition = ai_get_player_pos();
 		if (!(level_ai.lastPosition.x == 0 && level_ai.lastPosition.y == 0 && level_ai.lastPosition.z == 0))
 		{
@@ -156,20 +130,15 @@ void ai_update_monster(MonsterAI *ai, GFC_Vector3D position)
 				ai->nextAction = AINA_ATTACK;
 				ai->lastAttack = SDL_GetTicks();
 			}
+			else
+			{
+				ai->nextAction = AINA_MOVE;
+				ai_monster_chase(ai, position);
+			}
 		}
 	}
-	// me can't reach player, me chase player
-	else if (level_ai.alertStatus == AIAS_ALERT)
-	{
-		ai->nextAction = AINA_MOVE;
-		ai_monster_chase(ai, position);
-	}
-	// me lose player, me calm down and pretend I saw nothing...
-	else if (level_ai.alertStatus == AIAS_IDLE)
-	{
-		ai->nextAction = AINA_NONE;
-		//ai_set_move_state(ai, AIMS_IDLE);
-	}
+	// me far from player, me ignore
+	else ai->nextAction = AINA_NONE;
 }
 
 static Uint8 ai_monster_can_see(MonsterAI *ai, GFC_Vector3D position, float *distance)
@@ -180,19 +149,18 @@ static Uint8 ai_monster_can_see(MonsterAI *ai, GFC_Vector3D position, float *dis
 
 static void ai_monster_chase(MonsterAI *ai, GFC_Vector3D position)
 {
-	//GFC_Vector3D a, b, dir = {0};
+	GFC_Vector3D a, b, dir = {0};
 
 	if (!ai) return;
-	/*
+	
 	a = position;
 	b = ai_get_player_pos();
 
-	gfc_vector3d_sub(dir, a, b);
+	gfc_vector3d_sub(dir, b, a);
 	gfc_vector3d_normalize(&dir);
 
 	ai->dir = dir;
 	ai_set_move_state(ai, AIMS_WALK);
-	*/
 }
 
 void ai_set_move_state(MonsterAI *ai, Uint32 move_state)

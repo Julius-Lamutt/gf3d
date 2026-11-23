@@ -23,11 +23,12 @@ typedef enum
 
 typedef struct
 {
+	Uint8			_active;		/**<no touchy: only triggers should activate monster ai*/
 	Uint32			nextAction;		/**<what should the monster ai do next*/
 	Uint32			moveState;		/**<how should the monster ai move*/
 	Uint32			lastAttack;		/**<time since last attack (NO SPAMMING ALLOWED)*/
 	Uint8			rangeAttack;	/**<determines whether ai has access to long range attack*/
-	GFC_Vector3D	dir;			/**<direction of next move*/
+	GFC_Vector3D	dir;			/**<direction of next action*/
 } MonsterAI;
 
 /*
@@ -46,12 +47,6 @@ void ai_cleanup();
 * @brief update the level ai
 */
 void ai_update();
-
-/*
-* @brief get the current ai alert state
-* @return the ai alert state
-*/
-Uint32 ai_get_alert_state();
 
 /*
 * @brief set the player for the ai system
