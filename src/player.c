@@ -14,10 +14,17 @@
 
 typedef struct
 {
+	// hud/basic data
+
 	Sint16			health;
+	Sint16			healthMax;
 	Sint16			armor;
+	Sint16			armorMax;
 	Sint16			heat;
+	Sint16			heatMax;
 	Inventory		inventory;
+
+	// status effects/timers
 
 	Uint8			damage_boost;
 	Uint32			damage_boost_start;
@@ -26,25 +33,40 @@ typedef struct
 	Uint8			freeze;
 	Uint32			freeze_start;
 
+	// actions
+
 	Uint8			attack_disabled;
 	Uint32			attack_start;
 	Uint8			punch;
 	Uint8			special_punch;
 
+	// camera
+
 	float			cameraFollowDistance;
 	GFC_Vector2D	cameraRotation;
 } PlayerData;
+
+// player entity functions
 
 static Entity *player_load(const char *filename);
 static int player_think(Entity *self);
 static int player_update(Entity *self);
 static int player_draw(Entity *self);
 static void player_free(Entity *self);
-static void player_handle_inputs(Entity *self);
-static void player_handle_touches(Entity *self);
+
+// player actions
+
 static void player_punch(Entity *self);
 static void player_special_punch(Entity *self);
 static void player_attack(Entity *self);
+
+// player collision detection
+
+static void player_handle_touches(Entity *self);
+
+// misc.
+
+static void player_handle_inputs(Entity *self);
 
 Entity *player_load(const char *filename)
 {
@@ -281,6 +303,139 @@ static int player_draw(Entity *self)
 	return 0;
 }
 
+void player_damage(Entity *self, Uint32 damage)
+{
+	PlayerData *data;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	if (data->armor)
+	{
+		data->armor -= damage;
+		data->health -= (int)(damage/5);
+	}
+	else data->health -= damage;
+}
+
+void player_freeze(Entity *self)
+{
+	PlayerData *data;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	if (data->freeze) return;
+
+	data->freeze = 1;
+	data->freeze_start = SDL_GetTicks();
+}
+
+static void player_punch(Entity *self)
+{
+	PlayerData *data;
+	GFC_Sound *sound;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	sound = gfc_sound_load("defs/audio/punch.mp3", 0.4, 1);
+	gfc_sound_play(sound, 0, 15, -1);
+	gfc_sound_free(sound);
+}
+
+static void player_special_punch(Entity *self)
+{
+	PlayerData *data;
+	GFC_Sound *sound;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	sound = gfc_sound_load("defs/audio/punch.mp3", 0.8, 1);
+	gfc_sound_play(sound, 0, 30, -1);
+	gfc_sound_free(sound);
+}
+
+static void player_attack(Entity *self)
+{
+	PlayerData *data;
+	Entity *other = NULL;
+
+	if ((!self) || (!self->data)) return;
+	data = (PlayerData*) self->data;
+
+	other = entity_get_closest_monster(self);
+	if (other == NULL) return;
+
+	if (data->punch)
+	{
+		if (data->damage_boost) monster_damage(other, 40);
+		else monster_damage(other, 20);
+	}
+	else if (data->special_punch)
+	{
+		monster_damage(other, 100);
+		data->heat -= 50;
+	}
+}
+
+static void player_handle_touches(Entity *self)
+{
+	int i, c;
+	Entity *other;
+	PlayerData *data;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	entity_get_touches(self);
+
+	c = gfc_list_get_count(self->touches);
+	for (i = 0; i < c; i++)
+	{
+		other = gfc_list_get_nth(self->touches, i);
+		if (!other) continue;
+
+		if (other->layer == EL_MONSTER)
+		{
+			self->velocity.x = 0;
+			self->velocity.y = 0;
+		}
+		else if (other->layer == EL_ITEM)
+		{
+			if (gfc_strlcmp(other->name, "health") == 0)
+			{
+				if (inventory_add_item(&data->inventory, "health")) entity_free(other);
+			}
+			else if (gfc_strlcmp(other->name, "armor") == 0)
+			{
+				if (inventory_add_item(&data->inventory, "armor")) entity_free(other);
+			}
+			else if (gfc_strlcmp(other->name, "damage") == 0)
+			{
+				if (inventory_add_item(&data->inventory, "damage")) entity_free(other);
+			}
+			else if (gfc_strlcmp(other->name, "speed") == 0)
+			{
+				if (inventory_add_item(&data->inventory, "speed")) entity_free(other);
+			}
+			else if (gfc_strlcmp(other->name, "heat") == 0)
+			{
+				if (inventory_add_item(&data->inventory, "heat")) entity_free(other);
+			}
+		}
+		else if (other->layer == EL_PROJECTILE)
+		{
+			continue;
+		}
+		else if (other->layer == EL_WORLD)
+		{
+			continue;
+		}
+	}
+}
+
 static void player_handle_inputs(Entity *self)
 {
 	PlayerData *data;
@@ -363,138 +518,5 @@ static void player_handle_inputs(Entity *self)
 			data->special_punch = 1;
 			player_special_punch(self);
 		}
-	}
-}
-
-static void player_handle_touches(Entity *self)
-{
-	int i, c;
-	Entity *other;
-	PlayerData *data;
-
-	if ((!self) || !(self->data)) return;
-	data = (PlayerData*) self->data;
-
-	entity_get_touches(self);
-
-	c = gfc_list_get_count(self->touches);
-	for (i = 0; i < c; i++)
-	{
-		other = gfc_list_get_nth(self->touches, i);
-		if (!other) continue;
-		
-		if (other->layer == EL_MONSTER)
-		{
-			self->velocity.x = 0;
-			self->velocity.y = 0;
-		}
-		else if (other->layer == EL_ITEM)
-		{
-			if (gfc_strlcmp(other->name, "health") == 0)
-			{
-				if (inventory_add_item(&data->inventory, "health")) entity_free(other);
-			}
-			else if (gfc_strlcmp(other->name, "armor") == 0)
-			{
-				if (inventory_add_item(&data->inventory, "armor")) entity_free(other);
-			}
-			else if (gfc_strlcmp(other->name, "damage") == 0)
-			{
-				if (inventory_add_item(&data->inventory, "damage")) entity_free(other);
-			}
-			else if (gfc_strlcmp(other->name, "speed") == 0)
-			{
-				if (inventory_add_item(&data->inventory, "speed")) entity_free(other);
-			}
-			else if (gfc_strlcmp(other->name, "heat") == 0)
-			{
-				if (inventory_add_item(&data->inventory, "heat")) entity_free(other);
-			}
-		}
-		else if (other->layer == EL_PROJECTILE)
-		{
-			continue;
-		}
-		else if (other->layer == EL_WORLD)
-		{
-			continue;
-		}
-	}
-}
-
-void player_damage(Entity *self, Uint32 damage)
-{
-	PlayerData *data;
-
-	if ((!self) || !(self->data)) return;
-	data = (PlayerData*) self->data;
-
-	if (data->armor)
-	{
-		data->armor -= damage;
-		data->health -= (int)(damage/5);
-	}
-	else data->health -= damage;
-}
-
-void player_freeze(Entity *self)
-{
-	PlayerData *data;
-
-	if ((!self) || !(self->data)) return;
-	data = (PlayerData*) self->data;
-
-	if (data->freeze) return;
-
-	data->freeze = 1;
-	data->freeze_start = SDL_GetTicks();
-}
-
-static void player_punch(Entity *self)
-{
-	PlayerData *data;
-	GFC_Sound *sound;
-
-	if ((!self) || !(self->data)) return;
-	data = (PlayerData*) self->data;
-
-	sound = gfc_sound_load("defs/audio/punch.mp3", 0.4, 1);
-	gfc_sound_play(sound, 0, 15, -1);
-	gfc_sound_free(sound);
-}
-
-static void player_special_punch(Entity *self)
-{
-	PlayerData *data;
-	GFC_Sound *sound;
-
-	if ((!self) || !(self->data)) return;
-	data = (PlayerData*) self->data;
-
-	sound = gfc_sound_load("defs/audio/punch.mp3", 0.8, 1);
-	gfc_sound_play(sound, 0, 30, -1);
-	gfc_sound_free(sound);
-}
-
-static void player_attack(Entity *self)
-{
-	PlayerData *data;
-	Entity *other = NULL;
-
-	if ((!self) || (!self->data)) return;
-	data = (PlayerData*) self->data;
-
-	other = entity_get_closest_monster(self);
-	if (other == NULL) return;
-
-	if (data->punch)
-	{
-		if (data->damage_boost) monster_damage(other, 40);
-		else monster_damage(other, 20);
-	}
-	else if (data->special_punch)
-	{
-		monster_damage(other, 100);
-		data->heat -= 50;
 	}
 }

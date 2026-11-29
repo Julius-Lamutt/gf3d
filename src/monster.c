@@ -10,30 +10,38 @@
 
 typedef struct
 {
-	MonsterAI			*ai;			/**<monster ai*/
-	Sint16				health;			/**<monster health*/
-	Uint16				damage;			/**<monster damage*/
-	Uint8				walkSpeed;		/**<walk speed*/
-	Uint8				runSpeed;		/**<run speed*/
+	MonsterAI			*ai;			/**<determines monster behavior*/
+	Sint32				health;			
+	Uint8				damage;			
+	float				walkSpeed;		
+	float				runSpeed;		
 	Uint8				dodgeLeft;		/**<whether to dodge left or right*/
 } MonsterData;
+
+// monster entity functions
 
 static int monster_think(Entity *self);
 static int monster_update(Entity *self);
 static int monster_draw(Entity *self);
 static void monster_free(Entity *self);
+
+// monster actions
+
 static void monster_move(Entity *self);
 static void monster_punch(Entity *self);
 static void monster_grab(Entity *self);
 static void monster_shoot(Entity *self);
 static void monster_dodge(Entity *self);
 static void monster_die(Entity *self);
+
+// monster collision detection
+
 static void monster_handle_touches(Entity *self);
 
 Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 {
 	int i, c;
-	SJson *json, *monsterList, *monster;
+	SJson *json, *monsterList, *monster = NULL, *monsterData;
 	Entity *self;
 	MonsterData *data;
 	MonsterAI *ai;
@@ -41,6 +49,9 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 	GFC_Box bounds;
 	GFC_Color color;
 	const char *str1, *str2;
+	Sint32 health;
+	Uint8 damage;
+	float walkSpeed, runSpeed;
 
 	if (!monsterName) return NULL;
 
@@ -65,7 +76,7 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 		str1 = sj_object_get_string(monster, "name");
 		if (gfc_strlcmp(str1, monsterName) == 0) break;
 	}
-	if (i == c)
+	if (i == c || monster == NULL)
 	{
 		slog("failed to find monster '%s' in monster file", monsterName);
 		sj_free(json);
@@ -94,11 +105,43 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 	}
 	if (!sj_object_get_color_value(monster, "color", &color)) color = GFC_COLOR_WHITE;
 
+	monsterData = sj_object_get_value(monster, "data");
+	if (!monsterData)
+	{
+		slog("failed to locate data for monster '%s'", monsterName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_int32(monsterData, "health", &health))
+	{
+		slog("failed to locate health data for monster '%s'", monsterName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_uint8(monsterData, "damage", &damage))
+	{
+		slog("failed to locate damage data for monster '%s'", monsterName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_float(monsterData, "walkSpeed", &walkSpeed))
+	{
+		slog("failed to locate health data for monster '%s'", monsterName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_float(monsterData, "runSpeed", &runSpeed))
+	{
+		slog("failed to locate health data for monster '%s'", monsterName);
+		sj_free(json);
+		return NULL;
+	}
+	sj_free(json);
+
 	self = entity_new();
 	if (!self)
 	{
 		slog("failed to allocate memory for monster entity");
-		sj_free(json);
 		return NULL;
 	}
 	gfc_line_cpy(self->name, str1);
@@ -141,13 +184,12 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 	if (self->data)
 	{
 		data = (MonsterData*)self->data;
-		data->health = 100;
-		data->damage = 20;
-		data->walkSpeed = 1;
-		data->runSpeed = 0.5;
+		data->health = health;
+		data->damage = damage;
+		data->walkSpeed = walkSpeed;
+		data->runSpeed = runSpeed;
 		data->dodgeLeft = 0;
 		data->ai = ai;
-		if (gfc_strlcmp(self->name, "brute") == 0) data->damage *= 3;
 	}
 	else
 	{

@@ -5,31 +5,66 @@
       "name": "brawler",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
-      "color": [20, 20, 215, 255]
+      "color": [20, 20, 215, 255],
+      "data": 
+      {
+        "health": "100",
+        "damage": "20",
+        "walkSpeed": "0.3",
+        "runSpeed": "1.0"
+      }
     },
     {
       "name": "brute",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
-      "color": [215, 20, 20, 255]
+      "color": [215, 20, 20, 255],
+      "data": 
+      {
+        "health": "150",
+        "damage": "60",
+        "walkSpeed": "0.2",
+        "runSpeed": "0.6"
+      }
     },
     {
       "name": "grabber",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
-      "color": [20, 215, 20, 255]
+      "color": [20, 215, 20, 255],
+      "data": 
+      {
+        "health": "100",
+        "damage": "20",
+        "walkSpeed": "0.3",
+        "runSpeed": "1.0"
+      }
     },
     {
       "name": "dodger",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
-      "color": [215, 215, 20, 255]
+      "color": [215, 215, 20, 255],
+      "data": 
+      {
+        "health": "100",
+        "damage": "20",
+        "walkSpeed": "0.5",
+        "runSpeed": "1.2"
+      }
     },
     {
       "name": "shooter",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
-      "color": [150, 20, 150, 255]
+      "color": [150, 20, 150, 255],
+      "data": 
+      {
+        "health": "100",
+        "damage": "20",
+        "walkSpeed": "0.0",
+        "runSpeed": "0.0"
+      }
     }
   ]
 }

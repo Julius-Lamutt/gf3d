@@ -19,7 +19,7 @@ typedef struct
 {
 	GFC_Vector3D	lastPosition;	/**<last known position of the player*/
 	Entity			*player;		/**<pointer to player information*/
-	Uint16			sightDistance;	/**<max distance monsters can see from*/
+	Uint16			sightDistance;	/**<if the player is anywhere within this distance, the ai will know*/
 	float			sightCone;		/**<how big monsters' sight cones are (from 0-1 where 0 is big and 1 is small)*/
 } LevelAI;
 

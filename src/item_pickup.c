@@ -6,6 +6,8 @@
 
 #include "item_pickup.h"
 
+// item entity functions
+
 static int item_pickup_think(Entity *self);
 static int item_pickup_update(Entity *self);
 static int item_pickup_draw(Entity *self);
