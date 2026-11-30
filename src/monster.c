@@ -6,6 +6,7 @@
 #include "gfc_audio.h"
 
 #include "ai.h"
+#include "projectile.h"
 #include "monster.h"
 
 typedef struct
@@ -363,6 +364,7 @@ static void monster_shoot(Entity *self)
 	MonsterData *data;
 	MonsterAI *ai;
 	GFC_Sound *sound;
+	GFC_Vector3D position = {0}, offset = {0};
 
 	if (!self || !self->data) return;
 	data = (MonsterData*) self->data;
@@ -373,7 +375,11 @@ static void monster_shoot(Entity *self)
 	sound = gfc_sound_load("defs/audio/gunshot.wav", 1, 1);
 	gfc_sound_play(sound, 0, 20, -1);
 	gfc_sound_free(sound);
-	ai_damage_player(data->damage);
+
+	gfc_vector3d_scale(offset, ai->dir, 2);
+	gfc_vector3d_add(position, self->position, offset);
+	projectile_spawn("monster_bullet", position, ai->dir, data->damage, self);
+	//ai_damage_player(data->damage);
 }
 
 static void monster_dodge(Entity *self)
@@ -456,7 +462,7 @@ void monster_damage(Entity *self, Uint32 damage)
 {
 	MonsterData *data;
 
-	if (!self || !self->data) return;
+	if ((!self) || (!self->data) || (self->layer != EL_MONSTER)) return;
 	data = (MonsterData*) self->data;
 
 	data->health -= damage;

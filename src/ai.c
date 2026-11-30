@@ -108,6 +108,7 @@ GFC_Vector3D ai_get_player_pos()
 
 void ai_update_monster(MonsterAI *ai, GFC_Vector3D position)
 {
+	GFC_Vector3D a, b, dir = {0};
 	float distance;
 
 	if ((!ai) || (!ai->_active)) return;
@@ -123,6 +124,14 @@ void ai_update_monster(MonsterAI *ai, GFC_Vector3D position)
 	if (ai_monster_can_see(ai, position, &distance))
 	{
 		level_ai.lastPosition = ai_get_player_pos();
+
+		// update dir
+		a = position;
+		b = ai_get_player_pos();
+		gfc_vector3d_sub(dir, b, a);
+		gfc_vector3d_normalize(&dir);
+		ai->dir = dir;
+
 		if (!(level_ai.lastPosition.x == 0 && level_ai.lastPosition.y == 0 && level_ai.lastPosition.z == 0))
 		{
 			if (ai->rangeAttack || distance <= 5)
@@ -149,17 +158,6 @@ static Uint8 ai_monster_can_see(MonsterAI *ai, GFC_Vector3D position, float *dis
 
 static void ai_monster_chase(MonsterAI *ai, GFC_Vector3D position)
 {
-	GFC_Vector3D a, b, dir = {0};
-
-	if (!ai) return;
-	
-	a = position;
-	b = ai_get_player_pos();
-
-	gfc_vector3d_sub(dir, b, a);
-	gfc_vector3d_normalize(&dir);
-
-	ai->dir = dir;
 	ai_set_move_state(ai, AIMS_WALK);
 }
 

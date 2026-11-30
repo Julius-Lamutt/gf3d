@@ -414,7 +414,7 @@ void player_damage(Entity *self, Uint32 damage)
 {
 	PlayerData *data;
 
-	if ((!self) || !(self->data)) return;
+	if ((!self) || (!self->data) || (self->layer != EL_PLAYER)) return;
 	data = (PlayerData*) self->data;
 
 	if (data->armor)

@@ -115,8 +115,6 @@ static void item_pickup_free(Entity *self)
 
 static int item_pickup_think(Entity *self)
 {
-	GFC_Vector3D move = {0};
-
 	if (!self) return 0;
 
 	// gravity
