@@ -198,8 +198,9 @@ static int projectile_think(Entity *self)
 	if (self->velocity.z < -data->fallSpeed) self->velocity.z = -data->fallSpeed;
 
 	// collision detection
-	if (!entity_move_check(self)) self->velocity = gfc_vector3d(0, 0, 0);
+	if (!entity_move_check(self)) entity_free(self);
 
+	// handle entity touches for this frame
 	projectile_handle_touches(self);
 
 	return 1;

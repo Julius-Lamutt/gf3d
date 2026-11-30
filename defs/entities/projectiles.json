@@ -11,7 +11,7 @@
       {
         "gravity": "0",
         "fallSpeed": "0",
-        "distanceMax": "30"
+        "distanceMax": "25"
       }
     }
   ]
