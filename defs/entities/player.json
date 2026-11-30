@@ -1,16 +1,25 @@
 {
-  "player": 
-  {
-    "model": "models/dino.model",
-    "bounds": {"m": [0, 0, 0], "s": [4, 4, 7.5]},
-    "data": 
+  "player":
+  [
     {
-      "health": "100",
-      "maxHealth": "100",
-      "armor": "0",
-      "armorMax": "100",
-      "heat": "0",
-      "heatMax": "100"
+      "name": "brawler",
+      "model": "models/dino.model",
+      "bounds": {"m": [0, 0, 0], "s": [4, 4, 7.5]},
+      "color": [255, 255, 255, 255],
+      "data": 
+      {
+        "damage": "20",
+        "walkSpeed": 0.3,
+        "runSpeed": 1.0,
+        "health": "100",
+        "healthMax": "100",
+        "armor": "0",
+        "armorMax": "100",
+        "heat": "0",
+        "heatMax": "100",
+        "cameraFollowDistance": "15",
+        "cameraRotation": [0, 0]
+      }
     }
-  }
+  ]
 }

@@ -5,9 +5,10 @@
 
 /**
 * @brief spawn a player entity
+* @param playerName name of the player to spawn
 * @param position the position of the new player
 */
-Entity *player_spawn(GFC_Vector3D position);
+Entity *player_spawn(const char *playerName, GFC_Vector3D position);
 
 /*
 * @brief damage a player

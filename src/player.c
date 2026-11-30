@@ -16,12 +16,15 @@ typedef struct
 {
 	// hud/basic data
 
-	Sint16			health;
-	Sint16			healthMax;
-	Sint16			armor;
-	Sint16			armorMax;
-	Sint16			heat;
-	Sint16			heatMax;
+	Uint8			damage;
+	float			walkSpeed;
+	float			runSpeed;
+	Sint32			health;
+	Uint32			healthMax;
+	Sint32			armor;
+	Uint32			armorMax;
+	Sint32			heat;
+	Uint32			heatMax;
 	Inventory		inventory;
 
 	// status effects/timers
@@ -48,7 +51,7 @@ typedef struct
 
 // player entity functions
 
-static Entity *player_load(const char *filename);
+//static Entity *player_load(const char *filename);
 static int player_think(Entity *self);
 static int player_update(Entity *self);
 static int player_draw(Entity *self);
@@ -68,6 +71,7 @@ static void player_handle_touches(Entity *self);
 
 static void player_handle_inputs(Entity *self);
 
+/*
 Entity *player_load(const char *filename)
 {
 	Entity *self;
@@ -126,7 +130,212 @@ Entity *player_load(const char *filename)
 	self->color = color;
 	return self;
 }
+*/
 
+Entity *player_spawn(const char *playerName, GFC_Vector3D position)
+{
+	int i, c;
+	SJson *json, *playerList, *player = NULL, *playerData;
+	Entity *self;
+	PlayerData *data;
+	Model *model;
+	GFC_Box bounds;
+	GFC_Color color;
+	const char *str1, *str2;
+	Uint8 damage;
+	float walkSpeed, runSpeed, cameraFollowDistance;
+	Sint32 health, armor, heat;
+	Uint32 healthMax, armorMax, heatMax;
+	GFC_Vector2D cameraRotation;
+
+	if (!playerName) return NULL;
+
+	json = sj_load("defs/entities/player.json");
+	if (!json)
+	{
+		slog("failed to load player file");
+		return NULL;
+	}
+	playerList = sj_object_get_value(json, "player");
+	if (!playerList)
+	{
+		slog("cannot load player names from player file");
+		sj_free(json);
+		return NULL;
+	}
+	c = sj_array_get_count(playerList);
+	for (i = 0; i < c; i++)
+	{
+		player = sj_array_get_nth(playerList, i);
+		if (!player) continue;
+		str1 = sj_object_get_string(player, "name");
+		if (gfc_strlcmp(str1, playerName) == 0) break;
+	}
+	if (i == c || player == NULL)
+	{
+		slog("failed to find player '%s' in player file", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	str2 = sj_object_get_string(player, "model");
+	if (!str2)
+	{
+		slog("failed to locate model for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	model = model_load(str2);
+	if (!model)
+	{
+		slog("failed to load model for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	bounds = gfc_box_from_config(sj_object_get_value(player, "bounds"));
+	if (bounds.w == 0 && bounds.h == 0 && bounds.d == 0)
+	{
+		slog("failed to load bounds for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_color_value(player, "color", &color)) color = GFC_COLOR_WHITE;
+
+	playerData = sj_object_get_value(player, "data");
+	if (!playerData)
+	{
+		slog("failed to locate data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_uint8(playerData, "damage", &damage))
+	{
+		slog("failed to locate damage data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_float(playerData, "walkSpeed", &walkSpeed))
+	{
+		slog("failed to locate walkSpeed data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_float(playerData, "runSpeed", &runSpeed))
+	{
+		slog("failed to locate runSpeed data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_int32(playerData, "health", &health))
+	{
+		slog("failed to locate health data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_uint32(playerData, "healthMax", &healthMax))
+	{
+		slog("failed to locate healthMax data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_int32(playerData, "armor", &armor))
+	{
+		slog("failed to locate armor data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_uint32(playerData, "armorMax", &armorMax))
+	{
+		slog("failed to locate armorMax data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_int32(playerData, "heat", &heat))
+	{
+		slog("failed to locate heat data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_uint32(playerData, "heatMax", &heatMax))
+	{
+		slog("failed to locate heatMax data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_value_as_float(playerData, "cameraFollowDistance", &cameraFollowDistance))
+	{
+		slog("failed to locate cameraFollowDistance data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_vector2d(playerData, "cameraRotation", &cameraRotation))
+	{
+		slog("failed to locate cameraRotation data for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	sj_free(json);
+
+	self = entity_new();
+	if (!self)
+	{
+		slog("failed to allocate memory for monster entity");
+		return NULL;
+	}
+	gfc_line_cpy(self->name, playerName);
+	self->layer = EL_PLAYER;
+	self->mask = PLAYER_MASK;
+	self->model = model;
+	self->position = position;
+	self->bounds = bounds;
+	self->velocity = gfc_vector3d(0, 0, 0);
+	self->rotation = gfc_vector3d(0, 0, 135);
+	self->scale = gfc_vector3d(0.5, 0.5, 0.5);
+
+	self->bounds.w = self->bounds.w * self->scale.x;
+	self->bounds.h = self->bounds.h * self->scale.y;
+	self->bounds.d = self->bounds.d * self->scale.z;
+
+	self->bounds.x = position.x - 0.5 * self->bounds.w;
+	self->bounds.y = position.y - 0.5 * self->bounds.h;
+	self->bounds.z = position.z - 0.5 * self->bounds.d;
+
+	self->color = color;
+
+	self->think = player_think;
+	self->update = player_update;
+	self->draw = player_draw;
+	self->free = player_free;
+
+	self->data = gfc_allocate_array(sizeof(PlayerData), 1);
+	if (self->data)
+	{
+		data = (PlayerData*)self->data;
+		data->damage = damage;
+		data->walkSpeed = walkSpeed;
+		data->runSpeed = runSpeed;
+		data->health = health;
+		data->healthMax = healthMax;
+		data->armor = armor;
+		data->armorMax = armorMax;
+		data->heat = data->heat;
+		data->heatMax = data->heatMax;
+		data->cameraFollowDistance = cameraFollowDistance;
+		data->cameraRotation = cameraRotation;
+
+		inventory_init(&data->inventory);
+		inventory_load_data(&data->inventory, "defs/inventory_data.json");
+	}
+	else
+	{
+		slog("failed to allocate player data for player");
+		entity_free(self);
+		return NULL;
+	}
+
+	return self;
+}
+
+/*
 Entity *player_spawn(GFC_Vector3D position)
 {
 	Entity *self;
@@ -169,6 +378,7 @@ Entity *player_spawn(GFC_Vector3D position)
 	}
 	return self;
 }
+*/
 
 static void player_free(Entity *self)
 {

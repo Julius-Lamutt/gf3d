@@ -58,13 +58,13 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 	json = sj_load("defs/entities/monsters.json");
 	if (!json)
 	{
-		slog("failed to load item file");
+		slog("failed to load monster file");
 		return NULL;
 	}
 	monsterList = sj_object_get_value(json, "monster");
 	if (!monsterList)
 	{
-		slog("cannot load monster names from item pickup file");
+		slog("cannot load monster names from monster file");
 		sj_free(json);
 		return NULL;
 	}
@@ -126,13 +126,13 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 	}
 	if (!sj_object_get_value_as_float(monsterData, "walkSpeed", &walkSpeed))
 	{
-		slog("failed to locate health data for monster '%s'", monsterName);
+		slog("failed to locate walkSpeed data for monster '%s'", monsterName);
 		sj_free(json);
 		return NULL;
 	}
 	if (!sj_object_get_value_as_float(monsterData, "runSpeed", &runSpeed))
 	{
-		slog("failed to locate health data for monster '%s'", monsterName);
+		slog("failed to locate runSpeed data for monster '%s'", monsterName);
 		sj_free(json);
 		return NULL;
 	}
@@ -144,7 +144,7 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 		slog("failed to allocate memory for monster entity");
 		return NULL;
 	}
-	gfc_line_cpy(self->name, str1);
+	gfc_line_cpy(self->name, monsterName);
 	self->layer = EL_MONSTER;
 	self->mask = MONSTER_MASK;
 	self->model = model;

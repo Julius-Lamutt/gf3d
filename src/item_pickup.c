@@ -16,7 +16,7 @@ static void item_pickup_free(Entity *self);
 Entity *item_pickup_spawn(const char *itemName, GFC_Vector3D position)
 {
 	int i, c;
-	SJson *json, *itemList, *item;
+	SJson *json, *itemList, *item = NULL;
 	Entity *self;
 	Model *model;
 	GFC_Box bounds;
@@ -46,7 +46,7 @@ Entity *item_pickup_spawn(const char *itemName, GFC_Vector3D position)
 		str1 = sj_object_get_string(item, "name");
 		if (gfc_strlcmp(str1, itemName) == 0) break;
 	}
-	if (i == c)
+	if (i == c || item == NULL)
 	{
 		slog("failed to find item pickup '%s' in item pickup file", itemName);
 		sj_free(json);
@@ -74,15 +74,15 @@ Entity *item_pickup_spawn(const char *itemName, GFC_Vector3D position)
 		return NULL;
 	}
 	if (!sj_object_get_color_value(item, "color", &color)) color = GFC_COLOR_WHITE;
+	sj_free(json);
 
 	self = entity_new();
 	if (!self)
 	{
 		slog("failed to allocate memory for item pickup entity");
-		sj_free(json);
 		return NULL;
 	}
-	gfc_line_cpy(self->name, str1);
+	gfc_line_cpy(self->name, itemName);
 	self->layer = EL_ITEM;
 	self->mask = ITEM_MASK;
 	self->model = model;

@@ -92,7 +92,7 @@ int main(int argc,char *argv[])
     hud = hud_menu();
 
     // player
-    player = player_spawn(gfc_vector3d(0, -90, 10));
+    player = player_spawn("brawler", gfc_vector3d(0, -90, 10));
 
     // item pickups
     health = item_pickup_spawn("health", gfc_vector3d(-12, -80, 10));
