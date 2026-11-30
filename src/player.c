@@ -51,7 +51,6 @@ typedef struct
 
 // player entity functions
 
-//static Entity *player_load(const char *filename);
 static int player_think(Entity *self);
 static int player_update(Entity *self);
 static int player_draw(Entity *self);
@@ -382,6 +381,7 @@ static int player_update(Entity *self)
 	gfc_vector3d_rotate_about_x(&offset, data->cameraRotation.y);
 	gfc_vector3d_rotate_about_z(&offset, data->cameraRotation.x);
 	gfc_vector3d_add(offset, offset, self->position);
+	offset.z += 2;
 	view = gf3d_vgraphics_get_view_matrix();
 	gfc_matrix4_view(
 		*view,
@@ -389,18 +389,6 @@ static int player_update(Entity *self)
 		self->position,
 		gfc_vector3d(0, 0, 1)
 	);
-
-	/*
-	offset = gfc_vector3d(0, -data->cameraFollowDistance, 0);
-	gfc_vector3d_add(offset, offset, self->position);
-	view = gf3d_vgraphics_get_view_matrix();
-	gfc_matrix4_view(
-		*view,
-		offset,
-		self->position,
-		gfc_vector3d(0, 0, 1)
-	);
-	*/
 
 	// update hud
 	if (data->health < 0) data->health = 0;
@@ -435,6 +423,8 @@ void player_damage(Entity *self, Uint32 damage)
 		data->health -= (int)(damage/5);
 	}
 	else data->health -= damage;
+
+	if (data->health < 0) data->health = 0;
 }
 
 void player_freeze(Entity *self)
@@ -573,6 +563,20 @@ static void player_handle_inputs(Entity *self)
 	else gfc_vector3d_scale(move, move, 0.6);
 	self->velocity = move;
 
+	// check camera input
+	if (gfc_input_command_down("panup"))
+	{
+		data->cameraRotation.y += 0.03;
+		if (data->cameraRotation.y > 0.2) data->cameraRotation.y = 0.2;
+	}
+	if (gfc_input_command_down("pandown"))
+	{
+		data->cameraRotation.y -= 0.03;
+		if (data->cameraRotation.y < -0.4) data->cameraRotation.y = -0.4;
+	}
+	if (gfc_input_command_down("panleft")) data->cameraRotation.x += 0.03;
+	if (gfc_input_command_down("panright")) data->cameraRotation.x -= 0.03;
+
 	// check item use input
 	if (gfc_input_command_down("health"))
 	{
@@ -580,6 +584,7 @@ static void player_handle_inputs(Entity *self)
 		{
 			inventory_remove_item(&data->inventory, "health");
 			data->health += 75;
+			if (data->health > data->healthMax) data->health = data->healthMax;
 		}
 	}
 	if (gfc_input_command_down("armor"))
@@ -588,6 +593,7 @@ static void player_handle_inputs(Entity *self)
 		{
 			inventory_remove_item(&data->inventory, "armor");
 			data->armor += 75;
+			if (data->armor > data->armorMax) data->armor = data->armorMax;
 		}
 	}
 	if (gfc_input_command_down("damage"))
@@ -614,6 +620,7 @@ static void player_handle_inputs(Entity *self)
 		{
 			inventory_remove_item(&data->inventory, "heat");
 			data->heat += 75;
+			if (data->heat > data->heatMax) data->heat = data->heatMax;
 		}
 	}
 
