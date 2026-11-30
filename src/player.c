@@ -71,67 +71,6 @@ static void player_handle_touches(Entity *self);
 
 static void player_handle_inputs(Entity *self);
 
-/*
-Entity *player_load(const char *filename)
-{
-	Entity *self;
-	Model *model;
-	SJson *json, *data;
-	const char *str;
-	GFC_Box bounds;
-	GFC_Color color;
-
-	json = sj_load(filename);
-	if (!json)
-	{
-		slog("failed to load filename %s", filename);
-		return NULL;
-	}
-	data = sj_object_get_value(json, "player");
-	if (!data)
-	{
-		slog("failed to load player data from filename %s", filename);
-		sj_free(json);
-		return NULL;
-	}
-	str = sj_object_get_string(data, "model");
-	if (!str)
-	{
-		slog("failed to locate player model from filename %s", filename);
-		sj_free(json);
-		return NULL;
-	}
-	model = model_load(str);
-	if (!model)
-	{
-		slog("failed to load player model from filename %s", filename);
-		sj_free(json);
-		return NULL;
-	}
-	bounds = gfc_box_from_config(sj_object_get_value(data, "bounds"));
-	if (bounds.w == 0 && bounds.h == 0 && bounds.d == 0)
-	{
-		slog("failed to load player bounds from filename %s", filename);
-		sj_free(json);
-		return NULL;
-	}
-	if (!sj_object_get_color_value(data, "color", &color)) color = GFC_COLOR_WHITE;
-
-	self = entity_new();
-	if (!self)
-	{
-		slog("failed to allocate memory for player entity");
-		sj_free(json);
-		return NULL;
-	}
-	sj_free(json);
-	self->model = model;
-	self->bounds = bounds;
-	self->color = color;
-	return self;
-}
-*/
-
 Entity *player_spawn(const char *playerName, GFC_Vector3D position)
 {
 	int i, c;
@@ -335,51 +274,6 @@ Entity *player_spawn(const char *playerName, GFC_Vector3D position)
 	return self;
 }
 
-/*
-Entity *player_spawn(GFC_Vector3D position)
-{
-	Entity *self;
-	PlayerData *data;
-
-	self = player_load("defs/entities/player.json");
-	if (!self) return NULL;
-
-	self->layer = EL_PLAYER;
-	self->mask = PLAYER_MASK;
-	self->position = position;
-	self->velocity = gfc_vector3d(0, 0, 0);
-	self->rotation = gfc_vector3d(0, 0, 135);
-	self->scale = gfc_vector3d(0.5, 0.5, 0.5);
-
-	self->bounds.w = self->bounds.w * self->scale.x;
-	self->bounds.h = self->bounds.h * self->scale.y;
-	self->bounds.d = self->bounds.d * self->scale.z;
-
-	self->bounds.x = position.x - 0.5 * self->bounds.w;
-	self->bounds.y = position.y - 0.5 * self->bounds.h;
-	self->bounds.z = position.z - 0.5 * self->bounds.d;
-
-	self->think = player_think;
-	self->update = player_update;
-	self->draw = player_draw;
-	self->free = player_free;
-
-	self->data = gfc_allocate_array(sizeof(PlayerData), 1);
-	if (self->data)
-	{
-		data = self->data;
-		inventory_init(&data->inventory);
-		inventory_load_data(&data->inventory, "defs/inventory_data.json");
-		data->health = 100;
-		data->armor = 0;
-		data->heat = 0;
-		data->cameraFollowDistance = 15;
-		data->cameraRotation = gfc_vector2d(0, 0);
-	}
-	return self;
-}
-*/
-
 static void player_free(Entity *self)
 {
 	PlayerData *data;
@@ -483,6 +377,20 @@ static int player_update(Entity *self)
 	//slog("x: %f, y: %f, z: %f", self->bounds.x, self->bounds.y, self->bounds.z);
 
 	// update camera
+	offset = gfc_vector3d(0, -1, 0);
+	gfc_vector3d_scale(offset, offset, data->cameraFollowDistance);
+	gfc_vector3d_rotate_about_x(&offset, data->cameraRotation.y);
+	gfc_vector3d_rotate_about_z(&offset, data->cameraRotation.x);
+	gfc_vector3d_add(offset, offset, self->position);
+	view = gf3d_vgraphics_get_view_matrix();
+	gfc_matrix4_view(
+		*view,
+		offset,
+		self->position,
+		gfc_vector3d(0, 0, 1)
+	);
+
+	/*
 	offset = gfc_vector3d(0, -data->cameraFollowDistance, 0);
 	gfc_vector3d_add(offset, offset, self->position);
 	view = gf3d_vgraphics_get_view_matrix();
@@ -492,6 +400,7 @@ static int player_update(Entity *self)
 		self->position,
 		gfc_vector3d(0, 0, 1)
 	);
+	*/
 
 	// update hud
 	if (data->health < 0) data->health = 0;

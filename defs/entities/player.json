@@ -18,7 +18,7 @@
         "heat": "0",
         "heatMax": "100",
         "cameraFollowDistance": "15",
-        "cameraRotation": [0, 0]
+        "cameraRotation": [0, -0.2]
       }
     }
   ]
