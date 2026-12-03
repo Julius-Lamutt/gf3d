@@ -30,6 +30,7 @@
 #include "gf2d_sprite.h"
 
 #include "model.h"
+#include "particles.h"
 
 #include "gf3d_vgraphics.h"
 
@@ -204,6 +205,8 @@ void gf3d_vgraphics_init(const char *config)
     gf3d_vgraphics.enable_3d = 1;
     model_init_system(1024);
     renderPipe = model_get_sky_pipeline();
+
+    particles_init_system(100);
     
     gf3d_vgraphics.enable_2d = 1;
     gf2d_sprite_manager_init(1024);

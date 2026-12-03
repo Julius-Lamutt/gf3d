@@ -21,8 +21,8 @@ typedef struct
 
 static ModelManager model_manager = {0};
 
-void model_close();
-void model_delete(Model *model);
+static void model_close();
+static void model_delete(Model *model);
 
 void model_init_system(Uint32 modelCount)
 {
@@ -71,6 +71,7 @@ void model_init_system(Uint32 modelCount)
         return;
     }
 
+    // model pipeline second
     model_manager.modelPipe = gf3d_pipeline_create_from_config(
         gf3d_vgraphics_get_default_logical_device(),
         "config/model_pipeline.cfg",
@@ -90,6 +91,7 @@ void model_init_system(Uint32 modelCount)
         return;
     }
 
+    // outline pipeline last
     model_manager.outlinePipe = gf3d_pipeline_create_from_config(
         gf3d_vgraphics_get_default_logical_device(),
         "config/outline_pipeline.cfg",
@@ -119,7 +121,7 @@ void model_init_system(Uint32 modelCount)
     atexit(model_close);
 }
 
-void model_close()
+static void model_close()
 {
     int i;
 
@@ -161,7 +163,7 @@ void model_free(Model *model)
     if (model->_refCount <= 0) model_delete(model);
 }
 
-void model_delete(Model *model)
+static void model_delete(Model *model)
 {
     if (!model) return;
 
@@ -239,6 +241,7 @@ Model *model_load(const char *filename)
         slog("failed to parse pipeline data for model file %s", filename);
         pipeline = PT_NONE;
     }
+    sj_free(json); // TODO check this line later... just in case
 
     model = model_new();
     if (!model)

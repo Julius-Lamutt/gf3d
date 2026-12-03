@@ -27,6 +27,7 @@
 
 #include "items.h"
 #include "model.h"
+#include "particles.h"
 #include "draw_2d.h"
 #include "draw_3d.h"
 #include "level.h"
@@ -57,6 +58,7 @@ int main(int argc,char *argv[])
     Window *hud;
     Entity *player, *health, *armor, *damage, *speed, *heat, *brawler, *brute, *grabber, *shooter, *dodger;
     Level *level;
+    Particles *particles;
     GFC_Rect rect = gfc_rect(10, 10, 50, 50);
 
     // initializtion    
@@ -94,6 +96,9 @@ int main(int argc,char *argv[])
     // player
     player = player_spawn("brawler", gfc_vector3d(0, -90, 10));
 
+    // particles
+    particles = particles_load("particles/test.particles", gfc_vector3d(0, -70, 10));
+
     // item pickups
     health = item_pickup_spawn("health", gfc_vector3d(-12, -80, 10));
     armor = item_pickup_spawn("armor", gfc_vector3d(-6, -80, 10));
@@ -130,12 +135,16 @@ int main(int argc,char *argv[])
         entity_system_think();
         entity_system_update();
 
+        // particle updates
+        particles_system_update();
+
         //camera updates
         gf3d_vgraphics_render_start();
             
             //3D draws
             level_draw(level);
             entity_system_draw();
+            particles_system_draw();
 
             //2D draws
             window_system_draw();
