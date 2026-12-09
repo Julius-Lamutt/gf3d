@@ -9,9 +9,13 @@
 #include "gf3d_pipeline.h"
 #include "gf3d_commands.h"
 
+#include "draw_3d.h"
+
 #include "particles.h"
 
 #define PARTICLES_ATTRIBUTE_COUNT 1
+
+extern int __COLLISION;
 
 typedef struct
 {
@@ -60,12 +64,12 @@ void particles_init_system(Uint32 particlesCount)
 		particles_manager.device,
 		"config/particles_pipeline.cfg",
 		gf3d_vgraphics_get_view_extent(),
-		10,
+		particlesCount,
 		particles_get_bind_description(),
 		particles_get_attribute_descriptions(),
 		PARTICLES_ATTRIBUTE_COUNT,
 		sizeof(ParticlesUBO),
-		VK_INDEX_TYPE_UINT32
+		VK_INDEX_TYPE_NONE_KHR
 	);
 	if (!particles_manager.particlesPipe)
 	{
@@ -170,7 +174,6 @@ Particles *particles_load(const char *filename, GFC_Vector3D position)
 		sj_free(json);
 		return NULL;
 	}
-	if (!sj_object_get_color_value(pjson, "color", &color)) color = GFC_COLOR_WHITE;
 	if (!sj_object_get_value_as_float(pjson, "size", &size))
 	{
 		slog("failed to load size from particles file '%s'", filename);
@@ -208,6 +211,7 @@ Particles *particles_load(const char *filename, GFC_Vector3D position)
 		sj_free(json);
 		return NULL;
 	}
+	if (!sj_object_get_color_value(pjson, "color", &color)) color = GFC_COLOR_WHITE;
 	sj_free(json);
 
 	particles = particles_new();
@@ -248,20 +252,18 @@ Particles *particles_load(const char *filename, GFC_Vector3D position)
 
 static Uint8 particles_primitive_buffer_create(Particles *particles)
 {
-	Uint32 i, j, k, l, w, h;
-	float x, y, z;
 	void *data;
-	GFC_Vector3D *vertexList;
-	Uint32 vertexCount, bufferSize;
+	Uint32 i, j, k, l, w, h, index, vertexCount, bufferSize;
+	ParticlesVertex *vertexList;
 	VkBuffer stagingBuffer;
 	VkDeviceMemory stagingBufferMemory;
 
 	// Creating the vertexList
 
 	vertexCount = 0;
-	l = (Uint32)(particles->bounds.w / particles->spread.x);
-	w = (Uint32)(particles->bounds.h / particles->spread.y);
-	h = (Uint32)(particles->bounds.d / particles->spread.z);
+	l = (Uint32)(particles->bounds.w / particles->spread.x) + 1; // adding 1 allows vertices to be directly at bounds
+	w = (Uint32)(particles->bounds.h / particles->spread.y) + 1;
+	h = (Uint32)(particles->bounds.d / particles->spread.z) + 1;
 	vertexCount = l * w * h;
 	
 	vertexList = gfc_allocate_array(sizeof(GFC_Vector3D), vertexCount);
@@ -271,39 +273,25 @@ static Uint8 particles_primitive_buffer_create(Particles *particles)
 		return 0;
 	}
 
-	x = y = z = 0;
 	for (i = 0; i < l; i++)
 	{
 		for (j = 0; j < w; j++)
 		{
 			for (k = 0; k < h; k++)
 			{
-				vertexList[i + (j * l) + (k * l * w)] = gfc_vector3d(x, y, z);
-				slog("vertex list index %d: x: %f, y: %f, z: %f", i + (j * l) + (k * l * w), x, y, z);
-				z += particles->spread.z;
+				index = k + (j * h) + (i * h * w);
+				vertexList[index].vertex.x = i * particles->spread.x - 0.5 * particles->bounds.w; // center vertices in model space
+				vertexList[index].vertex.y = j * particles->spread.y - 0.5 * particles->bounds.h;
+				vertexList[index].vertex.z = k * particles->spread.z - 0.5 * particles->bounds.d;
+				//slog("vertex list index %d: x: %f, y: %f, z: %f", index, vertexList[index].vertex.x, vertexList[index].vertex.y, vertexList[index].vertex.z);
 			}
-			y += particles->spread.y;
 		}
-		x += particles->spread.x;
 	}
 	
-	/*
-	for (i = 0; i < l; i++)
-	{
-		for (j = 0; j < w; j++)
-		{
-			for (k = 0; k < h; k++)
-			{
-
-			}
-		}
-		x += particles->spread.x;
-	}*/
-
 	// Vertex Buffer
 
 	data = NULL;
-	bufferSize = sizeof(GFC_Vector3D) * vertexCount;
+	bufferSize = sizeof(ParticlesVertex) * vertexCount;
 
 	gf3d_buffer_create(bufferSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, &stagingBuffer, &stagingBufferMemory);
 
@@ -337,17 +325,20 @@ void particles_system_update()
 
 static void particles_update(Particles *particles)
 {
-	Uint32 ticks;
-
 	if (!particles || !particles->_inuse) return;
 
-	if (particles->begin == 0) particles->begin = SDL_GetTicks();
-
+	// update physics
 	gfc_vector3d_add(particles->velocity, particles->velocity, particles->acceleration);
 	gfc_vector3d_add(particles->position, particles->position, particles->velocity);
 
-	ticks = SDL_GetTicks();
-	//if (ticks - particles->begin > particles->lifespan) particles_free(particles);
+	// update bounding box
+	particles->bounds.x = particles->position.x - 0.5 * particles->bounds.w;
+	particles->bounds.y = particles->position.y - 0.5 * particles->bounds.h;
+	particles->bounds.z = particles->position.z - 0.5 * particles->bounds.d;
+	
+	// free particle group if lifespan is reached
+	if (particles->begin == 0) particles->begin = SDL_GetTicks();
+	else if (SDL_GetTicks() - particles->begin > particles->lifespan) particles_free(particles);
 }
 
 void particles_system_draw()
@@ -366,6 +357,8 @@ static void particles_draw(Particles *particles)
 	GFC_Matrix4 mat = {0};
 
 	if (!particles || !particles->_inuse) return;
+
+	if (__COLLISION) draw_3d_cube_outline(particles->bounds, GFC_COLOR_MAGENTA);
 
 	gfc_matrix4_from_vectors(
 		mat,
@@ -396,14 +389,12 @@ VkVertexInputBindingDescription *particles_get_bind_description()
 	return &particles_manager.bindingDescription;
 }
 
-void particles_queue_render(Particles *particles, GFC_Matrix4 mat, GFC_Color color)
+ParticlesUBO particles_get_ubo(float size, GFC_Matrix4 mat, GFC_Color color)
 {
 	ParticlesUBO ubo = {0};
 	GFC_Matrix4 *view = NULL, proj;
 
-	if (!particles || !particles->prim) return;
-
-	ubo.size = particles->size;
+	ubo.size = size;
 	gfc_matrix4_copy(ubo.model, mat);
 	view = gf3d_vgraphics_get_view_matrix();
 	gfc_matrix4_copy(ubo.view, *view);
@@ -411,6 +402,16 @@ void particles_queue_render(Particles *particles, GFC_Matrix4 mat, GFC_Color col
 	gfc_matrix4_copy(ubo.proj, proj);
 	ubo.color = gfc_color_to_vector4f(color);
 
+	return ubo;
+}
+
+void particles_queue_render(Particles *particles, GFC_Matrix4 mat, GFC_Color color)
+{
+	ParticlesUBO ubo;
+
+	if (!particles || !particles->prim) return;
+
+	ubo = particles_get_ubo(particles->size, mat, color);
 	particles_primitive_queue_render(particles->prim, &ubo);
 }
 

@@ -3,11 +3,11 @@
 
 layout(binding = 0) uniform UniformBufferObject
 {
-    float   size;
     mat4    model;
     mat4    view;
     mat4    proj;
     vec4    color;
+    float   size;
 } ubo;
 
 out gl_PerVertex

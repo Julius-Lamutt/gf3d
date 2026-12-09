@@ -7,16 +7,16 @@
 
 typedef struct
 {
-	GFC_Vector3D	vertex;
+	GFC_Vector3D vertex;
 } ParticlesVertex;
 
 typedef struct
 {
-	float			size;
 	GFC_Matrix4     model;
 	GFC_Matrix4     view;
 	GFC_Matrix4     proj;
 	GFC_Vector4D    color;
+	float			size;
 } ParticlesUBO;
 
 typedef struct
@@ -87,6 +87,14 @@ VkVertexInputAttributeDescription *particles_get_attribute_descriptions();
 * @return vertex input binding descriptions compatible with particle data
 */
 VkVertexInputBindingDescription *particles_get_bind_description();
+
+/**
+* @brief given a model matrix and basic color, build the ParticlesUBO needed to render a particle group
+* @param size the size of an individual particle
+* @param mat the model Matrix
+* @param color the color for the ParticlesUBO
+*/
+ParticlesUBO particles_get_ubo(float size, GFC_Matrix4 mat, GFC_Color color);
 
 /**
 * @brief queue up a render for the current draw frame

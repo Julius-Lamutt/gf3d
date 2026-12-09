@@ -59,7 +59,6 @@ int main(int argc,char *argv[])
     Entity *player, *health, *armor, *damage, *speed, *heat, *brawler, *brute, *grabber, *shooter, *dodger;
     Level *level;
     Particles *particles;
-    GFC_Rect rect = gfc_rect(10, 10, 50, 50);
 
     // initializtion    
     parse_arguments(argc,argv);
@@ -97,7 +96,7 @@ int main(int argc,char *argv[])
     player = player_spawn("brawler", gfc_vector3d(0, -90, 10));
 
     // particles
-    particles = particles_load("particles/test.particles", gfc_vector3d(0, -70, 10));
+    particles = particles_load("particles/test.particles", gfc_vector3d(0, -95, 5));
 
     // item pickups
     health = item_pickup_spawn("health", gfc_vector3d(-12, -80, 10));
