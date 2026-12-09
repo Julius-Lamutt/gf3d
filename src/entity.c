@@ -53,7 +53,7 @@ static void entity_system_close()
 	{
 		if (entity_manager.entityList[i]._inuse) entity_free(&entity_manager.entityList[i]);
 	}
-	free (entity_manager.entityList);
+	free(entity_manager.entityList);
 	memset(&entity_manager, 0, sizeof(EntityManager));
 	slog("entity system closed");
 }

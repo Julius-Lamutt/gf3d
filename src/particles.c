@@ -49,6 +49,7 @@ void particles_init_system(Uint32 particlesCount)
 		slog("cannot initialize particles system with ZERO particle groups");
 		return;
 	}
+	particles_manager.particlesCount = particlesCount;
 
 	particles_manager.particlesList = (Particles *)gfc_allocate_array(sizeof(Particles), particlesCount);
 	if (!particles_manager.particlesList)
@@ -56,7 +57,6 @@ void particles_init_system(Uint32 particlesCount)
 		slog("failed to allocate list of particle groups");
 		return;
 	}
-	particles_manager.particlesCount = particlesCount;
 
 	particles_manager.device = gf3d_vgraphics_get_default_logical_device();
 

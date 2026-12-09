@@ -27,7 +27,7 @@
 
 #include "items.h"
 #include "model.h"
-#include "particles.h"
+#include "emitter.h"
 #include "draw_2d.h"
 #include "draw_3d.h"
 #include "level.h"
@@ -58,7 +58,7 @@ int main(int argc,char *argv[])
     Window *hud;
     Entity *player, *health, *armor, *damage, *speed, *heat, *brawler, *brute, *grabber, *shooter, *dodger;
     Level *level;
-    Particles *particles;
+    Emitter *emitter;
 
     // initializtion    
     parse_arguments(argc,argv);
@@ -82,6 +82,7 @@ int main(int argc,char *argv[])
     draw_3d_init();
     window_system_init(64);
     entity_system_init(1024);
+    emitter_init(40);
     items_init("defs/items.json");
     
     // game init
@@ -95,8 +96,8 @@ int main(int argc,char *argv[])
     // player
     player = player_spawn("brawler", gfc_vector3d(0, -90, 10));
 
-    // particles
-    particles = particles_load("particles/test.particles", gfc_vector3d(0, -95, 5));
+    // emitter
+    emitter = emitter_load("defs/emitters/test.json");
 
     // item pickups
     health = item_pickup_spawn("health", gfc_vector3d(-12, -80, 10));

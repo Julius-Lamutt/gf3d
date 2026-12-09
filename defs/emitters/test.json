@@ -1,0 +1,12 @@
+{
+  "emitter": 
+  {
+     "particlesList": 
+     [
+       {
+         "particles": "defs/particles/test.particles",
+         "position": [0, -95, 5]
+       }
+     ]
+  }
+}

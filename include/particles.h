@@ -1,6 +1,8 @@
 #ifndef __PARTICLES_H__
 #define __PARTICLES_H__
 
+#include <vulkan/vulkan.h>
+
 #include "gfc_vector.h"
 #include "gfc_matrix.h"
 #include "gfc_primitives.h"

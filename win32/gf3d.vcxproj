@@ -48,6 +48,7 @@
     <ClInclude Include="..\include\element_actor.h" />
     <ClInclude Include="..\include\element_button.h" />
     <ClInclude Include="..\include\element_label.h" />
+    <ClInclude Include="..\include\emitter.h" />
     <ClInclude Include="..\include\entity.h" />
     <ClInclude Include="..\include\gf2d_actor.h" />
     <ClInclude Include="..\include\gf2d_camera.h" />
@@ -121,6 +122,7 @@
     <ClCompile Include="..\src\element_actor.c" />
     <ClCompile Include="..\src\element_button.c" />
     <ClCompile Include="..\src\element_label.c" />
+    <ClCompile Include="..\src\emitter.c" />
     <ClCompile Include="..\src\entity.c" />
     <ClCompile Include="..\src\game.c" />
     <ClCompile Include="..\src\gf2d_actor.c" />
