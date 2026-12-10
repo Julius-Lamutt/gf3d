@@ -277,7 +277,7 @@ Entity *entity_get_closest_monster(Entity *self)
 	Entity *other = NULL, *closest = NULL;
 	float dist, distBest = 5;
 
-	if (!self) return;
+	if (!self) return NULL;
 
 	int i;
 	for (i = 0; i < entity_manager.entMax; i++)
