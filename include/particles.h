@@ -31,11 +31,15 @@ typedef struct
 typedef struct
 {
 	Uint8			_inuse;			/**<no touchy*/
+	Uint8			_active;		/**<only active particle groups may be drawn*/
+	Uint8			_loop;			/**<loop the particle effect*/
 	float			size;			/**<size in pixels of an individual particle*/
 	GFC_Color		color;
 	GFC_Box			bounds;			/**<number of particles will depend on bounds and spread*/
 	GFC_Vector3D	position;
+	GFC_Vector3D	startPosition;
 	GFC_Vector3D	velocity;
+	GFC_Vector3D	startVelocity;
 	GFC_Vector3D	acceleration;
 	GFC_Vector3D	spread;			/**distance between each center of a particle to another per dimension*/
 	Uint32			begin;			/**<time when particle was spawned*/

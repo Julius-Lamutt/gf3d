@@ -206,7 +206,7 @@ void gf3d_vgraphics_init(const char *config)
     model_init_system(1024);
     renderPipe = model_get_sky_pipeline();
 
-    particles_init_system(100);
+    particles_init_system(200);
     
     gf3d_vgraphics.enable_2d = 1;
     gf2d_sprite_manager_init(1024);

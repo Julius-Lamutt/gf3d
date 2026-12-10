@@ -5,6 +5,12 @@
 
 #include "particles.h"
 
+typedef enum
+{
+	EAT_ONCE,
+	EAT_LOOP
+} EmitterActivationType;
+
 typedef struct
 {
 	Uint8		_inuse;				/**<no touchy*/
@@ -29,10 +35,24 @@ Emitter *emitter_new();
 * @return NULL on error, a pointer to a loaded emitter otherwise
 */
 Emitter *emitter_load(const char *filename);
+
 /*
 * @brief free an emitter from memory
 * @param emitter the emitter to free
 */
 void emitter_free(Emitter *emitter);
+
+/*
+* @brief activate all particle groups the emitter has access to
+* @param emitter the emitter to activate the particle groups for
+* @param actType whether to emit once or in a loop
+*/
+void emitter_activate_particles(Emitter *emitter, Uint8 actType);
+
+/*
+* @brief deactivate all particle groups the emitter has access to (for looped groups only)
+* @param emitter the emitter to deactive the particle groups for
+*/
+void emitter_deactivate_particles(Emitter *emitter);
 
 #endif

@@ -221,14 +221,16 @@ Particles *particles_load(const char *filename, GFC_Vector3D position)
 		return NULL;
 	}
 	particles->_inuse = 1;
+	particles->_active = 0;
+	particles->_loop = 0;
 	particles->size = size;
 	particles->color = color;
-	particles->position = position;
+	particles->position = particles->startPosition = position;
 	particles->bounds = bounds;
 	particles->bounds.x = position.x - 0.5 * particles->bounds.w;
 	particles->bounds.y = position.y - 0.5 * particles->bounds.h;
 	particles->bounds.z = position.z - 0.5 * particles->bounds.d;
-	particles->velocity = velocity;
+	particles->velocity = particles->startVelocity = velocity;
 	particles->acceleration = acceleration;
 	particles->spread = spread;
 	particles->begin = 0;
@@ -319,6 +321,7 @@ void particles_system_update()
 	for (i = 0; i < particles_manager.particlesCount; i++)
 	{
 		if (!particles_manager.particlesList[i]._inuse) continue;
+		if (!particles_manager.particlesList[i]._active) continue;
 		particles_update(&particles_manager.particlesList[i]);
 	}
 }
@@ -326,6 +329,16 @@ void particles_system_update()
 static void particles_update(Particles *particles)
 {
 	if (!particles || !particles->_inuse) return;
+
+	// reset particle group if lifespan is reached
+	if (particles->begin == 0) particles->begin = SDL_GetTicks();
+	else if (SDL_GetTicks() - particles->begin > particles->lifespan)
+	{
+		particles->begin = 0;
+		particles->position = particles->startPosition;
+		particles->velocity = particles->startVelocity;
+		if (!particles->_loop) particles->_active = 0; // deactivate if loop is off
+	}
 
 	// update physics
 	gfc_vector3d_add(particles->velocity, particles->velocity, particles->acceleration);
@@ -335,10 +348,6 @@ static void particles_update(Particles *particles)
 	particles->bounds.x = particles->position.x - 0.5 * particles->bounds.w;
 	particles->bounds.y = particles->position.y - 0.5 * particles->bounds.h;
 	particles->bounds.z = particles->position.z - 0.5 * particles->bounds.d;
-	
-	// free particle group if lifespan is reached
-	if (particles->begin == 0) particles->begin = SDL_GetTicks();
-	else if (SDL_GetTicks() - particles->begin > particles->lifespan) particles_free(particles);
 }
 
 void particles_system_draw()
@@ -348,6 +357,7 @@ void particles_system_draw()
 	for (i = 0; i < particles_manager.particlesCount; i++)
 	{
 		if (!particles_manager.particlesList[i]._inuse) continue;
+		if (!particles_manager.particlesList[i]._active) continue;
 		particles_draw(&particles_manager.particlesList[i]);
 	}
 }

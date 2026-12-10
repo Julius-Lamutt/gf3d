@@ -165,3 +165,37 @@ void emitter_free(Emitter *emitter)
 	gfc_list_delete(emitter->particlesList);
 	emitter->_inuse = 0;
 }
+
+void emitter_activate_particles(Emitter *emitter, Uint8 actType)
+{
+	int i, c;
+	Particles *particles;
+
+	if (!emitter || !emitter->particlesList) return;
+
+	c = gfc_list_get_count(emitter->particlesList);
+	for (i = 0; i < c; i++)
+	{
+		particles = gfc_list_get_nth(emitter->particlesList, i);
+		if (!particles) continue;
+		if (actType == EAT_ONCE) particles->_active = 1;
+		else if (actType == EAT_LOOP) particles->_active = particles->_loop = 1;
+		else return; // invalid actType, just terminate here
+	}
+}
+
+void emitter_deactivate_particles(Emitter *emitter)
+{
+	int i, c;
+	Particles *particles;
+
+	if (!emitter || !emitter->particlesList) return;
+
+	c = gfc_list_get_count(emitter->particlesList);
+	for (i = 0; i < c; i++)
+	{
+		particles = gfc_list_get_nth(emitter->particlesList, i);
+		if (!particles) continue;
+		particles->_loop = 0;
+	}
+}

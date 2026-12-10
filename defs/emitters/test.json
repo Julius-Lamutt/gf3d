@@ -5,7 +5,7 @@
      [
        {
          "particles": "defs/particles/test.particles",
-         "position": [0, -95, 5]
+         "position": [0, -95, 20]
        }
      ]
   }

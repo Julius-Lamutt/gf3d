@@ -98,6 +98,7 @@ int main(int argc,char *argv[])
 
     // emitter
     emitter = emitter_load("defs/emitters/test.json");
+    emitter_activate_particles(emitter, EAT_LOOP);
 
     // item pickups
     health = item_pickup_spawn("health", gfc_vector3d(-12, -80, 10));
