@@ -58,7 +58,6 @@ int main(int argc,char *argv[])
     Window *hud;
     Entity *player, *health, *armor, *damage, *speed, *heat, *brawler, *brute, *grabber, *shooter, *dodger;
     Level *level;
-    Emitter *emitter;
 
     // initializtion    
     parse_arguments(argc,argv);
@@ -95,10 +94,6 @@ int main(int argc,char *argv[])
 
     // player
     player = player_spawn("brawler", gfc_vector3d(0, -90, 10));
-
-    // emitter
-    emitter = emitter_load("defs/emitters/test.json");
-    emitter_activate_particles(emitter, EAT_LOOP);
 
     // item pickups
     health = item_pickup_spawn("health", gfc_vector3d(-12, -80, 10));
