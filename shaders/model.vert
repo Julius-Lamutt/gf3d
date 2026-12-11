@@ -21,13 +21,15 @@ layout(location = 2) in vec2 inUV;
 
 layout(location = 0) out vec2 outUV;
 layout(location = 1) out vec3 outFragPos;
-layout(location = 2) out vec3 outNormal;
-layout(location = 3) out vec4 outColorMod;
+layout(location = 2) out vec3 outCameraPos;
+layout(location = 3) out vec3 outNormal;
+layout(location = 4) out vec4 outColorMod;
 
 void main()
 {
     outUV = inUV;
     outFragPos = vec3(ubo.model * vec4(inPosition, 1.0));
+    outCameraPos = vec3(ubo.cameraPos);
     outNormal = inNormal;
     outColorMod = ubo.color;
     gl_Position = ubo.proj * ubo.view * ubo.model * vec4(inPosition, 1.0);

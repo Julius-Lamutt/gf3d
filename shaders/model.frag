@@ -5,8 +5,9 @@ layout(binding = 1) uniform sampler2D texSampler;
 
 layout(location = 0) in vec2 inUV;
 layout(location = 1) in vec3 inFragPos;
-layout(location = 2) in vec3 inNormal;
-layout(location = 3) in vec4 inColorMod;
+layout(location = 2) in vec3 inCameraPos;
+layout(location = 3) in vec3 inNormal;
+layout(location = 4) in vec4 inColorMod;
 
 layout(location = 0) out vec4 outColor;
 
@@ -27,8 +28,12 @@ void main()
     vec4 diffuse = vec4(diff * vec3(1.0, 1.0, 1.0), 1.0); // light color instead of vec3
 
     // specular
-    
+    float specularStrength = 0.5;
+    vec3 viewDir = normalize(inCameraPos - inFragPos);
+    vec3 reflectDir = reflect(-lightDir, norm);
+    float spec = pow(max(dot(viewDir, reflectDir), 0.0), 32);
+    vec4 specular = vec4(specularStrength * spec * vec3(1.0, 1.0, 1.0), 1.0); // light color instead of vec3
 
     // final color
-    outColor = (ambient + diffuse) * texColor * inColorMod;
+    outColor = (ambient + diffuse + specular) * texColor * inColorMod;
 }
