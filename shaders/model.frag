@@ -26,6 +26,9 @@ void main()
     float diff = max(dot(norm, lightDir), 0.0);
     vec4 diffuse = vec4(diff * vec3(1.0, 1.0, 1.0), 1.0); // light color instead of vec3
 
+    // specular
+    
+
     // final color
     outColor = (ambient + diffuse) * texColor * inColorMod;
 }

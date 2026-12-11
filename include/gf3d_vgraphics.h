@@ -84,6 +84,12 @@ GFC_Vector2D vgraphics_3d_position_to_screen(GFC_Vector3D position);
 GFC_Vector3D vgraphics_3d_position_to_screen_depth(GFC_Vector3D position);
 
 /**
+* @brief get the camera position in world space
+* @return the camera position in world space as a 4D vector
+*/
+GFC_Vector4D gf3d_vgraphics_get_camera_world_position();
+
+/**
  * @brief copy into view the current view matrix
  * @param view [output]
  */

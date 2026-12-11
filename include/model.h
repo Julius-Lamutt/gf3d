@@ -17,6 +17,7 @@ typedef struct
 	GFC_Matrix4     view;
 	GFC_Matrix4     proj;
 	GFC_Vector4D    color;
+	GFC_Vector4D	cameraPos;
 } ModelUBO;
 
 typedef struct

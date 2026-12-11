@@ -302,7 +302,7 @@ ModelUBO model_get_ubo(GFC_Matrix4 modelMat, GFC_Color colorMod)
     gf3d_vgraphics_get_projection_matrix(&proj);
     gfc_matrix4_copy(ubo.proj, proj);
     ubo.color = gfc_color_to_vector4f(colorMod);
-    
+    ubo.cameraPos = gf3d_vgraphics_get_camera_world_position();
     return ubo;
 }
 

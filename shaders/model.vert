@@ -7,6 +7,7 @@ layout(binding = 0) uniform UniformBufferObject
     mat4    view;
     mat4    proj;
     vec4    color;
+    vec4    cameraPos;
 } ubo;
 
 out gl_PerVertex

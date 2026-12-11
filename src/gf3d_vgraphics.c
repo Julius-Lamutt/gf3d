@@ -707,6 +707,15 @@ GFC_Vector3D vgraphics_3d_position_to_screen_depth(GFC_Vector3D position)
     return out;
 }
 
+GFC_Vector4D gf3d_vgraphics_get_camera_world_position()
+{
+    GFC_Matrix4 invertView;
+    GFC_Vector4D viewPos;
+
+    gfc_matrix4_invert(invertView, gf3d_vgraphics.ubo.view);
+    viewPos = gfc_vector4d(invertView[3][0], invertView[3][1], invertView[3][2], invertView[3][3]);
+    return viewPos;
+}
 
 /*eol@eof*/
 
