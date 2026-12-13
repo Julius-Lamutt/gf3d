@@ -17,6 +17,7 @@ typedef struct
     Pipeline    *skyPipe;           /**<sky pipeline*/
     Pipeline    *outlinePipe;       /**<outline pipeline*/
     Texture     *defaultTexture;    /**<texture to be used if one is not given*/
+    LightMap    *lightMap;          /**<current light map used for light calculations*/
 } ModelManager;
 
 static ModelManager model_manager = {0};
@@ -291,6 +292,18 @@ Pipeline *model_get_sky_pipeline()
     return model_manager.skyPipe;
 }
 
+void model_set_light_map(LightMap *lightMap)
+{
+    if (!lightMap) return;
+ 
+    model_manager.lightMap = lightMap;
+}
+
+void model_remove_light_map()
+{
+    model_manager.lightMap = NULL;
+}
+
 ModelUBO model_get_ubo(GFC_Matrix4 modelMat, GFC_Color colorMod)
 {
     ModelUBO ubo = {0};
@@ -303,13 +316,22 @@ ModelUBO model_get_ubo(GFC_Matrix4 modelMat, GFC_Color colorMod)
     gfc_matrix4_copy(ubo.proj, proj);
     ubo.color = gfc_color_to_vector4f(colorMod);
     ubo.cameraPos = gf3d_vgraphics_get_camera_world_position();
+    //ubo.lightMap = *model_manager.lightMap;
+
     return ubo;
 }
 
 void model_queue_render(Model *model, GFC_Matrix4 mat, GFC_Color colorMod)
 {
     ModelUBO ubo;
+
     if (!model) return;
+    if (!model_manager.lightMap)
+    {
+        slog("failed to find lightMap for model manager, cannot render 3D images");
+        return;
+    }
+
     ubo = model_get_ubo(mat, colorMod);
 
     if (model->pipeline == PT_MODEL) gf3d_mesh_queue_render(model->mesh, model_manager.modelPipe, &ubo, model->texture);

@@ -1,0 +1,22 @@
+{
+  "lightMap": 
+  {
+    "dirLight":
+    {
+      "direction": [0.1, 0.1, -0.9, 0],
+      "ambient": [255, 255, 255, 0],
+      "diffuse": [255, 255, 255, 0],
+      "specular": [255, 255, 255, 0]
+    },
+    "pointLights": 
+    [
+      {
+        "position": [20, -90, 10, 0],
+        "ambient": [255, 255, 255, 0],
+        "diffuse": [255, 255, 255, 0],
+        "specular": [255, 255, 255, 0],
+        "intensity": "0"
+      }
+    ]
+  }
+}

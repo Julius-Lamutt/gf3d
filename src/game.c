@@ -25,6 +25,7 @@
 #include "main_menu.h"
 #include "hud_menu.h"
 
+#include "light.h"
 #include "items.h"
 #include "model.h"
 #include "emitter.h"
@@ -58,6 +59,7 @@ int main(int argc,char *argv[])
     Window *hud;
     Entity *player, *health, *armor, *damage, *speed, *heat, *brawler, *brute, *grabber, *shooter, *dodger;
     Level *level;
+    LightMap *lightMap;
 
     // initializtion    
     parse_arguments(argc,argv);
@@ -116,6 +118,10 @@ int main(int argc,char *argv[])
     // level
     level = level_load("levels/test_level.json");
     entity_system_set_level(level);
+
+    // light map
+    lightMap = light_map_load("defs/light_maps/test.json");
+    model_set_light_map(lightMap);
 
     // main game loop    
     while(!_done)

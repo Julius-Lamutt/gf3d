@@ -1,5 +1,36 @@
 #version 450
 #extension GL_ARB_separate_shader_objects : enable
+#define POINT_LIGHT_MAX 50
+
+struct DirLight
+{
+    vec4 direction;
+
+    vec4 ambient;
+    vec4 diffuse;
+    vec4 specular;
+};
+
+struct PointLight
+{
+    vec4 position;
+
+    vec4 ambient;
+    vec4 diffuse;
+    vec4 specular;
+
+    float constant;
+    float linear;
+    float quadratic;
+    float padding;
+};
+
+struct LightMap
+{
+    DirLight dirLight;
+    PointLight pointLightList[POINT_LIGHT_MAX];
+    int pointLightCount;
+};
 
 layout(binding = 1) uniform sampler2D texSampler;
 
@@ -10,7 +41,6 @@ layout(location = 3) in vec3 inNormal;
 layout(location = 4) in vec4 inColorMod;
 
 layout(location = 0) out vec4 outColor;
-
 
 void main()
 {

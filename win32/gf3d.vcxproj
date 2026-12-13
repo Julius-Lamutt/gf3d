@@ -78,6 +78,7 @@
     <ClInclude Include="..\include\items.h" />
     <ClInclude Include="..\include\item_pickup.h" />
     <ClInclude Include="..\include\level.h" />
+    <ClInclude Include="..\include\light.h" />
     <ClInclude Include="..\include\main_menu.h" />
     <ClInclude Include="..\include\model.h" />
     <ClInclude Include="..\include\monster.h" />
@@ -152,6 +153,7 @@
     <ClCompile Include="..\src\items.c" />
     <ClCompile Include="..\src\item_pickup.c" />
     <ClCompile Include="..\src\level.c" />
+    <ClCompile Include="..\src\light.c" />
     <ClCompile Include="..\src\main_menu.c" />
     <ClCompile Include="..\src\model.c" />
     <ClCompile Include="..\src\monster.c" />

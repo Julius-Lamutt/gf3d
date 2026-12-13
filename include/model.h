@@ -1,6 +1,7 @@
 #ifndef __MODEL_H__
 #define __MODEL_H__
 
+#include "light.h"
 #include "gf3d_mesh.h"
 
 typedef enum
@@ -18,6 +19,7 @@ typedef struct
 	GFC_Matrix4     proj;
 	GFC_Vector4D    color;
 	GFC_Vector4D	cameraPos;
+	//LightMap		lightMap;
 } ModelUBO;
 
 typedef struct
@@ -70,6 +72,17 @@ Pipeline *model_get_pipeline();
 * @return NULL if pipeline does not exist, the sky pipeline otherwise
 */
 Pipeline *model_get_sky_pipeline();
+
+/*
+* @brief set the light map for the model manager
+* @param lightMap the new light map
+*/
+void model_set_light_map(LightMap *lightMap);
+
+/*
+* @brief remove the light map for the model manager
+*/
+void model_remove_light_map();
 
 /**
 * @brief given a model matrix and basic color, build the modelUBO needed to render a model
