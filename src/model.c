@@ -306,6 +306,7 @@ void model_remove_light_map()
 
 ModelUBO model_get_ubo(GFC_Matrix4 modelMat, GFC_Color colorMod)
 {
+    int i;
     ModelUBO ubo = {0};
     GFC_Matrix4 *view = NULL, proj;
 
@@ -315,8 +316,23 @@ ModelUBO model_get_ubo(GFC_Matrix4 modelMat, GFC_Color colorMod)
     gf3d_vgraphics_get_projection_matrix(&proj);
     gfc_matrix4_copy(ubo.proj, proj);
     ubo.color = gfc_color_to_vector4f(colorMod);
+
     ubo.cameraPos = gf3d_vgraphics_get_camera_world_position();
-    //ubo.lightMap = *model_manager.lightMap;
+
+    ubo.lightDirection = model_manager.lightMap->dirLight.direction;
+    ubo.dirAmbient = model_manager.lightMap->dirLight.ambient;
+    ubo.dirDiffuse = model_manager.lightMap->dirLight.diffuse;
+    ubo.dirSpecular = model_manager.lightMap->dirLight.specular;
+
+    for (i = 0; i < POINT_LIGHT_MAX; i++)
+    {
+        ubo.lightPosition[i] = model_manager.lightMap->pointLightList[i].position;
+        ubo.pointAmbient[i] = model_manager.lightMap->pointLightList[i].ambient;
+        ubo.pointDiffuse[i] = model_manager.lightMap->pointLightList[i].diffuse;
+        ubo.pointSpecular[i] = model_manager.lightMap->pointLightList[i].specular;
+        ubo.pointIntensity[i] = model_manager.lightMap->pointLightList[i].intensity;
+    }
+    ubo.pointCount = model_manager.lightMap->pointLightCount;
 
     return ubo;
 }

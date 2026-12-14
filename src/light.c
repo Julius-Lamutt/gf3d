@@ -164,40 +164,40 @@ void light_point_set_attenuation(PointLight *pointLight, Uint8 intensity)
 {
 	if (!pointLight) return;
 
-	pointLight->constant = 1;	// constant is always 1
-	pointLight->padding = 0;	// padding is always 0
+	pointLight->intensity.x = 1;	// constant is always 1
+	pointLight->intensity.w = 0;	// padding is always 0
 	switch (intensity)
 	{
 		case LIGHT_INT_1:
-			pointLight->linear = 0.7;
-			pointLight->quadratic = 1.8;
+			pointLight->intensity.y = 0.7;
+			pointLight->intensity.z = 1.8;
 			break;
 		case LIGHT_INT_2:
-			pointLight->linear = 0.35;
-			pointLight->quadratic = 0.44;
+			pointLight->intensity.y = 0.35;
+			pointLight->intensity.z = 0.44;
 			break;
 		case LIGHT_INT_3:
-			pointLight->linear = 0.22;
-			pointLight->quadratic = 0.20;
+			pointLight->intensity.y = 0.22;
+			pointLight->intensity.z = 0.20;
 			break;
 		case LIGHT_INT_4:
-			pointLight->linear = 0.14;
-			pointLight->quadratic = 0.07;
+			pointLight->intensity.y = 0.14;
+			pointLight->intensity.z = 0.07;
 			break;
 		case LIGHT_INT_5:
-			pointLight->linear = 0.09;
-			pointLight->quadratic = 0.032;
+			pointLight->intensity.y = 0.09;
+			pointLight->intensity.z = 0.032;
 			break;
 		case LIGHT_INT_6:
-			pointLight->linear = 0.07;
-			pointLight->quadratic = 0.017;
+			pointLight->intensity.y = 0.07;
+			pointLight->intensity.z = 0.017;
 			break;
 		case LIGHT_INT_7:
-			pointLight->linear = 0.045;
-			pointLight->quadratic = 0.0075;
+			pointLight->intensity.y = 0.045;
+			pointLight->intensity.z = 0.0075;
 			break;
 		default:
-			pointLight->linear = 0.7;
-			pointLight->quadratic = 1.8;
+			pointLight->intensity.y = 0.7;
+			pointLight->intensity.z = 1.8;
 	}
 }

@@ -1,6 +1,6 @@
 #version 450
 #extension GL_ARB_separate_shader_objects : enable
-#define POINT_LIGHT_MAX 50
+#define POINT_LIGHT_MAX 32
 
 struct DirLight
 {
@@ -19,10 +19,7 @@ struct PointLight
     vec4 diffuse;
     vec4 specular;
 
-    float constant;
-    float linear;
-    float quadratic;
-    float padding;
+    vec4 intensity;
 };
 
 struct LightMap

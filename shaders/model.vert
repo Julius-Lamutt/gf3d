@@ -1,36 +1,6 @@
 #version 450
 #extension GL_ARB_separate_shader_objects : enable
-#define POINT_LIGHT_MAX 50
-
-struct DirLight
-{
-    vec4 direction;
-
-    vec4 ambient;
-    vec4 diffuse;
-    vec4 specular;
-};
-
-struct PointLight
-{
-    vec4 position;
-
-    vec4 ambient;
-    vec4 diffuse;
-    vec4 specular;
-
-    float constant;
-    float linear;
-    float quadratic;
-    float padding;
-};
-
-struct LightMap
-{
-    DirLight dirLight;
-    PointLight pointLightList[POINT_LIGHT_MAX];
-    int pointLightCount;
-};
+#define POINT_LIGHT_MAX 32
 
 layout(binding = 0) uniform UniformBufferObject
 {
@@ -38,8 +8,20 @@ layout(binding = 0) uniform UniformBufferObject
     mat4    view;
     mat4    proj;
     vec4    color;
+
     vec4    cameraPos;
-    LightMap lightMap;
+
+    vec4    lightDirection;
+    vec4    dirAmbient;
+    vec4    dirDiffuse;
+    vec4    dirSpecular;
+
+    vec4    lightPosition[POINT_LIGHT_MAX];
+    vec4    pointAmbient[POINT_LIGHT_MAX];
+    vec4    pointDiffuse[POINT_LIGHT_MAX];
+    vec4    pointSpecular[POINT_LIGHT_MAX];
+    vec4    pointIntensity[POINT_LIGHT_MAX];
+    int     pointCount;
 } ubo;
 
 out gl_PerVertex

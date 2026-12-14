@@ -1,7 +1,7 @@
 #ifndef __LIGHT_H__
 #define __LIGHT_H__
 
-#define POINT_LIGHT_MAX 50
+#define POINT_LIGHT_MAX 32
 
 #include "gfc_vector.h"
 
@@ -33,10 +33,7 @@ typedef struct
 	GFC_Vector4D	diffuse;
 	GFC_Vector4D	specular;
 
-	float			constant;
-	float			linear;
-	float			quadratic;
-	float			padding;		/**<gross disgusting hack to avoid alignment issues for ModelUBO*/
+	GFC_Vector4D	intensity;		
 } PointLight;
 
 typedef struct
