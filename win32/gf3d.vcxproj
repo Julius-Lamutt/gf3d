@@ -30,7 +30,12 @@
     <ClInclude Include="..\gfc\include\gfc_text.h" />
     <ClInclude Include="..\gfc\include\gfc_types.h" />
     <ClInclude Include="..\gfc\include\gfc_vector.h" />
-    <ClInclude Include="..\gfc\include\miniz.h" />
+    <ClInclude Include="..\gfc\include\physfs.h" />
+    <ClInclude Include="..\gfc\include\physfs_casefolding.h" />
+    <ClInclude Include="..\gfc\include\physfs_internal.h" />
+    <ClInclude Include="..\gfc\include\physfs_lzmasdk.h" />
+    <ClInclude Include="..\gfc\include\physfs_miniz.h" />
+    <ClInclude Include="..\gfc\include\physfs_platforms.h" />
     <ClInclude Include="..\gfc\simple_json\include\simple_json.h" />
     <ClInclude Include="..\gfc\simple_json\include\simple_json_array.h" />
     <ClInclude Include="..\gfc\simple_json\include\simple_json_error.h" />
@@ -85,7 +90,7 @@
     <ClInclude Include="..\include\particles.h" />
     <ClInclude Include="..\include\player.h" />
     <ClInclude Include="..\include\projectile.h" />
-    <ClInclude Include="..\include\windows.h" />
+    <ClInclude Include="..\include\window_system.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\gfc\simple_json\src\simple_json.c" />
@@ -115,7 +120,36 @@
     <ClCompile Include="..\gfc\src\gfc_text.c" />
     <ClCompile Include="..\gfc\src\gfc_types.c" />
     <ClCompile Include="..\gfc\src\gfc_vector.c" />
-    <ClCompile Include="..\gfc\src\miniz.c" />
+    <ClCompile Include="..\gfc\src\physfs.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_7z.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_csm.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_dir.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_grp.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_hog.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_iso9660.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_lec3d.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_mvl.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_pod.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_qpak.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_rofs.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_slb.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_unpacked.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_vdf.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_wad.c" />
+    <ClCompile Include="..\gfc\src\physfs_archiver_zip.c" />
+    <ClCompile Include="..\gfc\src\physfs_byteorder.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_android.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_cafe.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_ctr.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_libretro.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_ogc.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_os2.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_playdate.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_posix.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_qnx.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_unix.c" />
+    <ClCompile Include="..\gfc\src\physfs_platform_windows.c" />
+    <ClCompile Include="..\gfc\src\physfs_unicode.c" />
     <ClCompile Include="..\src\ai.c" />
     <ClCompile Include="..\src\draw_2d.c" />
     <ClCompile Include="..\src\draw_3d.c" />
@@ -160,7 +194,7 @@
     <ClCompile Include="..\src\particles.c" />
     <ClCompile Include="..\src\player.c" />
     <ClCompile Include="..\src\projectile.c" />
-    <ClCompile Include="..\src\windows.c" />
+    <ClCompile Include="..\src\window_system.c" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{F2888FF8-08AA-47C4-B321-B8090877719F}</ProjectGuid>
@@ -194,13 +228,13 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>C:\Users\Jaime\libs\SDL2_image-2.8.3\include;C:\Users\Jaime\libs\SDL2_mixer-2.8.1\include;C:\Users\Jaime\libs\SDL2-2.30.6\include;C:\Users\Jaime\libs\SDL2_ttf-2.22.0\include;C:\Users\Jaime\libs\VulkanSDK\Include;C:\Users\Jaime\gf3d\gfc\simple_json\include;C:\Users\Jaime\gf3d\gfc\simple_logger\include;C:\Users\Jaime\gf3d\gfc\include;C:\Users\Jaime\gf3d\include;$(IncludePath)</IncludePath>
+    <IncludePath>C:\Users\Jaime\libs\SDL2_image-2.8.3\include;C:\Users\Jaime\libs\SDL2_mixer-2.8.1\include;C:\Users\Jaime\libs\SDL2-2.30.6\include;C:\Users\Jaime\libs\SDL2_ttf-2.22.0\include;C:\Users\Jaime\libs\VulkanSDK\Include;C:\Users\Jaime\gf3d\gfc\simple_json\include;C:\Users\Jaime\gf3d\gfc\simple_logger\include;C:\Users\Jaime\gf3d\include;C:\Users\Jaime\gf3d\gfc\include;$(IncludePath)</IncludePath>
     <LibraryPath>C:\Users\Jaime\libs\SDL2_image-2.8.3\lib\x86;C:\Users\Jaime\libs\SDL2_mixer-2.8.1\lib\x86;C:\Users\Jaime\libs\SDL2-2.30.6\lib\x86;C:\Users\Jaime\libs\SDL2_ttf-2.22.0\lib\x86;C:\Users\Jaime\libs\VulkanSDK\Lib32;$(LibraryPath)</LibraryPath>
     <OutDir>..</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>C:\Users\Jaime\libs\SDL2_image-2.8.3\include;C:\Users\Jaime\libs\SDL2_mixer-2.8.1\include;C:\Users\Jaime\libs\SDL2-2.30.6\include;C:\Users\Jaime\libs\SDL2_ttf-2.22.0\include;C:\Users\Jaime\libs\VulkanSDK\Include;C:\Users\Jaime\gf3d\gfc\simple_json\include;C:\Users\Jaime\gf3d\gfc\simple_logger\include;C:\Users\Jaime\gf3d\gfc\include;C:\Users\Jaime\gf3d\include;$(IncludePath)</IncludePath>
+    <IncludePath>C:\Users\Jaime\libs\SDL2_image-2.8.3\include;C:\Users\Jaime\libs\SDL2_mixer-2.8.1\include;C:\Users\Jaime\libs\SDL2-2.30.6\include;C:\Users\Jaime\libs\SDL2_ttf-2.22.0\include;C:\Users\Jaime\libs\VulkanSDK\Include;C:\Users\Jaime\gf3d\gfc\simple_json\include;C:\Users\Jaime\gf3d\gfc\simple_logger\include;C:\Users\Jaime\gf3d\include;C:\Users\Jaime\gf3d\gfc\include;$(IncludePath)</IncludePath>
     <LibraryPath>C:\Users\Jaime\libs\SDL2_image-2.8.3\lib\x86;C:\Users\Jaime\libs\SDL2_mixer-2.8.1\lib\x86;C:\Users\Jaime\libs\SDL2-2.30.6\lib\x86;C:\Users\Jaime\libs\SDL2_ttf-2.22.0\lib\x86;C:\Users\Jaime\libs\VulkanSDK\Lib32;$(LibraryPath)</LibraryPath>
     <OutDir>..</OutDir>
   </PropertyGroup>
@@ -210,7 +244,7 @@
       </PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
-      <PreprocessorDefinitions>WIN32;_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -226,7 +260,7 @@
       <Optimization>MaxSpeed</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <PreprocessorDefinitions>WIN32;_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>

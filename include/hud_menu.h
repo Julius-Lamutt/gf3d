@@ -1,7 +1,7 @@
 #ifndef __HUD_MENU_H__
 #define __HUD_MENU_H__
 
-#include "windows.h"
+#include "window_system.h"
 
 /*
 * @brief load the hud menu

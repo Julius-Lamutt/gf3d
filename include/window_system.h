@@ -1,5 +1,5 @@
-#ifndef __WINDOWS_H__
-#define __WINDOWS_H__
+#ifndef __WINDOW_SYSTEM_H__
+#define __WINDOW_SYSTEM_H__
 
 #include <SDL.h>
 

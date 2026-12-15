@@ -9,7 +9,7 @@
 #include "gf2d_sprite.h"
 
 #include "draw_2d.h"
-#include "windows.h"
+#include "window_system.h"
 
 typedef enum
 {

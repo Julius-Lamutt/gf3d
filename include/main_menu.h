@@ -1,7 +1,7 @@
 #ifndef __MAIN_MENU_H__
 #define __MAIN_MENU_H__
 
-#include "windows.h"
+#include "window_system.h"
 
 /*
 * @brief load the main menu

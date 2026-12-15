@@ -21,7 +21,7 @@
 #include "gf3d_swapchain.h"
 #include "gf3d_mesh.h"
 
-#include "windows.h"
+#include "window_system.h"
 #include "main_menu.h"
 #include "hud_menu.h"
 
