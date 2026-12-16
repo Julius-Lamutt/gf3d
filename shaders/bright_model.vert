@@ -1,6 +1,6 @@
 #version 450
 #extension GL_ARB_separate_shader_objects : enable
-#define POINT_LIGHT_MAX 32
+#define POINT_LIGHT_MAX 4
 
 layout(binding = 0) uniform UniformBufferObject
 {
@@ -21,7 +21,7 @@ layout(binding = 0) uniform UniformBufferObject
     vec4    pointDiffuse[POINT_LIGHT_MAX];
     vec4    pointSpecular[POINT_LIGHT_MAX];
     vec4    pointIntensity[POINT_LIGHT_MAX];
-    int     pointCount;
+    uint    pointCount;
 } ubo;
 
 out gl_PerVertex

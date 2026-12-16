@@ -20,18 +20,18 @@ typedef struct
 	GFC_Vector4D    color;
 
 	GFC_Vector4D	cameraPos;
-
+	
 	GFC_Vector4D	lightDirection;
 	GFC_Vector4D	dirAmbient;
 	GFC_Vector4D	dirDiffuse;
 	GFC_Vector4D	dirSpecular;
-
+	
 	GFC_Vector4D	lightPosition[POINT_LIGHT_MAX];
 	GFC_Vector4D	pointAmbient[POINT_LIGHT_MAX];
 	GFC_Vector4D	pointDiffuse[POINT_LIGHT_MAX];
 	GFC_Vector4D	pointSpecular[POINT_LIGHT_MAX];
 	GFC_Vector4D	pointIntensity[POINT_LIGHT_MAX];
-	int				pointCount;
+	//Uint32			pointCount;
 } ModelUBO;
 
 typedef struct

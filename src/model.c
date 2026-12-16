@@ -318,12 +318,12 @@ ModelUBO model_get_ubo(GFC_Matrix4 modelMat, GFC_Color colorMod)
     ubo.color = gfc_color_to_vector4f(colorMod);
 
     ubo.cameraPos = gf3d_vgraphics_get_camera_world_position();
-
+    
     ubo.lightDirection = model_manager.lightMap->dirLight.direction;
     ubo.dirAmbient = model_manager.lightMap->dirLight.ambient;
     ubo.dirDiffuse = model_manager.lightMap->dirLight.diffuse;
     ubo.dirSpecular = model_manager.lightMap->dirLight.specular;
-
+    
     for (i = 0; i < POINT_LIGHT_MAX; i++)
     {
         ubo.lightPosition[i] = model_manager.lightMap->pointLightList[i].position;
@@ -331,8 +331,7 @@ ModelUBO model_get_ubo(GFC_Matrix4 modelMat, GFC_Color colorMod)
         ubo.pointDiffuse[i] = model_manager.lightMap->pointLightList[i].diffuse;
         ubo.pointSpecular[i] = model_manager.lightMap->pointLightList[i].specular;
         ubo.pointIntensity[i] = model_manager.lightMap->pointLightList[i].intensity;
-    }
-    ubo.pointCount = model_manager.lightMap->pointLightCount;
+    } 
 
     return ubo;
 }

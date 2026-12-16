@@ -1,7 +1,7 @@
 #ifndef __LIGHT_H__
 #define __LIGHT_H__
 
-#define POINT_LIGHT_MAX 32
+#define POINT_LIGHT_MAX 4
 
 #include "gfc_vector.h"
 
@@ -40,7 +40,7 @@ typedef struct
 {
 	DirLight		dirLight;
 	PointLight		pointLightList[POINT_LIGHT_MAX];
-	int				pointLightCount;
+	Uint32			pointLightCount;
 } LightMap;
 
 /**
