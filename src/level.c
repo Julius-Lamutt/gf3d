@@ -7,6 +7,8 @@
 
 extern int __COLLISION;
 
+static void level_entity_load(Level level, SJson *ejson);
+
 Level *level_new()
 {
 	Level *level;
@@ -36,30 +38,79 @@ Level *level_load(const char *filename)
 	if (!level)
 	{
 		slog("failed to make level to load");
+		free(json);
 		return NULL;
 	}
-	level->json = json;
 
 	str = sj_object_get_string(json, "sky");
 	if (str)
 	{
 		level->sky = model_load(str);
 		if (level->sky) gfc_line_cpy(level->skyFile, str);
+		else
+		{
+			slog("failed to load skybox for level file %s", filename);
+			sj_free(json);
+			return NULL;
+		}
+	}
+	else
+	{
+		slog("failed to find skybox for level file %s", filename);
+		sj_free(json);
+		return NULL;
 	}
 	str = sj_object_get_string(json, "terrain");
 	if (str)
 	{
 		level->terrain = model_load(str);
 		if (level->terrain) gfc_line_cpy(level->terrainFile, str);
+		else
+		{
+			slog("failed to load terrain for level file %s", filename);
+			sj_free(json);
+			return NULL;
+		}
+	}
+	else
+	{
+		slog("failed to find terrain for level file %s", filename);
+		sj_free(json);
+		return NULL;
+	}
+	str = sj_object_get_string(json, "lightMap");
+	if (str)
+	{
+		level->lightMap = light_map_load(str);
+		if (level->lightMap) gfc_line_cpy(level->lightMapFile, str);
+		else
+		{
+			slog("failed to load light map for level file %s", filename);
+			sj_free(json);
+			return NULL;
+		}
+	}
+	else
+	{
+		slog("failed to find light map for level file %s", filename);
+		sj_free(json);
+		return NULL;
 	}
 	level->bounds = gfc_box_from_config(sj_object_get_value(json, "bounds"));
-	str = sj_object_get_string(json, "music");
+	str = sj_object_get_string(json, "bgMusic");
 	if (str)
 	{
 		level->bgMusic = gfc_sound_load_music(str);
 		if (level->bgMusic) Mix_PlayMusic(level->bgMusic, -1);
 	}
+
+	model_set_light_map(level->lightMap);
 	return level;
+}
+
+static void level_entity_load(Level level, SJson *ejson)
+{
+	return;
 }
 
 void level_free(Level *level)
@@ -68,12 +119,16 @@ void level_free(Level *level)
 
 	if (level->sky) model_free(level->sky);
 	if (level->terrain) model_free(level->terrain);
+	if (level->lightMap)
+	{
+		model_remove_light_map();
+		free(level->lightMap);
+	}
 	if (level->bgMusic)
 	{
 		Mix_HaltMusic();
 		Mix_FreeMusic(level->bgMusic);
 	}
-	if (level->json) sj_free(level->json);
 	free(level);
 }
 

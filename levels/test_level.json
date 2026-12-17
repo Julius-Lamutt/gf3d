@@ -1,5 +1,7 @@
 {
   "sky": "models/sky.model",
   "terrain": "models/cube.model",
-  "bounds": {"m": [-100, -100, -100], "s": [200, 200, 200]}
+  "bounds": {"m": [-100, -100, -100], "s": [200, 200, 200]},
+  "bgMusic": "defs/audio/music/music1.mp3",
+  "lightMap": "defs/light_maps/map1.json"
 }

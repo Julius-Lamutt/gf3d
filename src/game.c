@@ -120,8 +120,8 @@ int main(int argc,char *argv[])
     entity_system_set_level(level);
 
     // light map
-    lightMap = light_map_load("defs/light_maps/test.json");
-    model_set_light_map(lightMap);
+    //lightMap = light_map_load("defs/light_maps/test.json");
+    //model_set_light_map(lightMap);
 
     // main game loop    
     while(!_done)

@@ -3,6 +3,7 @@
 
 #include "gfc_audio.h"
 
+#include "light.h"
 #include "model.h"
 
 typedef struct
@@ -11,9 +12,10 @@ typedef struct
 	GFC_TextLine	skyFile;
 	Model			*terrain;
 	GFC_TextLine	terrainFile;
+	LightMap		*lightMap;
+	GFC_TextLine	lightMapFile;
 	GFC_Box			bounds;
 	Mix_Music		*bgMusic;
-	SJson			*json;
 } Level;
 
 /**
