@@ -41,22 +41,67 @@
 extern int __DEBUG;
 extern int __COLLISION;
 
+void game_exit();
+void game_start();
+void game_load();
+void game_quit();
+void game_editor_start();
+void game_editor_quit();
+
 static int _done = 0;
+static int _game = 0;
 static Uint32 frame_delay = 33;
 static float fps = 0;
+static Window *mainMenu, *editorMenu, *hudMenu;
 
-void parse_arguments(int argc,char *argv[]);
-void game_frame_delay();
+static void parse_arguments(int argc,char *argv[]);
+static void game_frame_delay();
 
-void exitGame()
+void game_exit()
 {
     _done = 1;
+}
+
+void game_start()
+{
+    if (_game == 1) return;
+
+    _game = 1;
+    window_free(mainMenu);
+    hudMenu = hud_menu();
+}
+
+void game_load()
+{
+    if (_game == 1) return;
+
+    _game = 1;
+    window_free(mainMenu);
+    hudMenu = hud_menu();
+}
+
+void game_quit()
+{
+    if (_game == 0) return;
+
+    _game = 0;
+    window_free(hudMenu);
+    mainMenu = main_menu();
+}
+
+void game_editor_start()
+{
+    return;
+}
+
+void game_editor_quit()
+{
+    return;
 }
 
 int main(int argc,char *argv[])
 {
     // local variables
-    Window *hud;
     Level *level;
 
     // initializtion    
@@ -83,26 +128,20 @@ int main(int argc,char *argv[])
     entity_system_init(1024);
     emitter_init(40);
     items_init("defs/items.json");
+    ai_init();
     
     // game init
     srand(SDL_GetTicks());
     slog_sync();
     gf2d_mouse_load("actors/mouse.actor");
 
-    // menu
-    hud = hud_menu();
-
-    // ai init
-    ai_init();
+    // main menu
+    mainMenu = main_menu();
 
     // level
-    level = level_load("levels/test_level.json");
-    entity_system_set_level(level);
-    ai_set_player(entity_get_player());
-
-    // light map
-    //lightMap = light_map_load("defs/light_maps/test.json");
-    //model_set_light_map(lightMap);
+    //level = level_load("levels/test_level.json");
+    //entity_system_set_level(level);
+    //ai_set_player(entity_get_player());
 
     // main game loop    
     while(!_done)
@@ -114,9 +153,12 @@ int main(int argc,char *argv[])
         gf2d_font_update();
 
         // entity updates
-        ai_update();
-        entity_system_think();
-        entity_system_update();
+        if (_game)
+        {
+            ai_update();
+            entity_system_think();
+            entity_system_update();
+        }
 
         // particle updates
         particles_system_update();
@@ -125,9 +167,12 @@ int main(int argc,char *argv[])
         gf3d_vgraphics_render_start();
             
             //3D draws
-            level_draw(level);
-            entity_system_draw();
-            particles_system_draw();
+            if (_game)
+            {
+                level_draw(level);
+                entity_system_draw();
+                particles_system_draw();
+            }
 
             //2D draws
             window_system_draw();
@@ -171,6 +216,6 @@ void game_frame_delay()
         SDL_Delay(frame_delay - diff);
     }
     fps = 1000.0/MAX(SDL_GetTicks() - then,0.001);
-//     slog("fps: %f",fps);
+    //slog("fps: %f",fps);
 }
 /*eol@eof*/

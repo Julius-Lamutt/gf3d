@@ -259,7 +259,7 @@ void element_update_state(Element *element)
 	GFC_Sound *sound;
 
 	if (!element) return;
-	/*
+	
 	if (element->type == ET_BUTTON)
 	{
 		SDL_GetMouseState(&mx, &my);
@@ -284,7 +284,7 @@ void element_update_state(Element *element)
 			else element->state = ES_HIGHLIGHT;
 		}
 		else element->state = ES_IDLE;
-	}*/
+	}
 }
 
 void element_update_label(Element *element, const char *text, GFC_Color *colorShift)

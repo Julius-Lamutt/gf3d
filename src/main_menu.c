@@ -49,14 +49,17 @@ static int main_menu_update(Window *win, GFC_List *updates)
 		if (!element) continue;
 		if (gfc_strlcmp(element->name, "button_new_game") == 0)
 		{
+			slog("new game!");
 			return 1;
 		}
 		else if (gfc_strlcmp(element->name, "button_load_game") == 0)
 		{
+			slog("load game!");
 			return 1;
 		}
 		else if (gfc_strlcmp(element->name, "button_editor") == 0)
 		{
+			slog("level editor!");
 			return 1;
 		}
 		else if (gfc_strlcmp(element->name, "button_quit") == 0)

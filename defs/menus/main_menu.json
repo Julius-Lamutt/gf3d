@@ -7,7 +7,7 @@
         "type":  "label",
         "text": "DEMO",
         "style": "h1",
-        "text_color": [20, 20, 20, 250],
+        "text_color": [255, 255, 255, 250],
         "wrap":  "0",
         "can_focus": "0",
         "bounds": [510, 80, 200, 20],
@@ -82,7 +82,7 @@
     "border":  ["images/default_border.png", "400", "400"],
     "size":  [120, 0, 960, 720],
     "canvas":  [110, 110, 380, 380],
-    "bg_color":  [250, 20, 20, 250],
+    "bg_color":  [250, 40, 40, 250],
     "border_color": [50, 50, 50, 0]
   }
 }
