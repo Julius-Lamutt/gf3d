@@ -8,6 +8,10 @@ typedef struct
 	Uint8	selected;	/**<true if window is currently selected*/
 } MainMenuData;
 
+extern void game_exit();
+extern void game_start();
+extern void game_load();
+
 static int main_menu_update(Window *win, GFC_List *updates);
 static int main_menu_draw(Window *win);
 static int main_menu_free(Window *win);
@@ -49,12 +53,12 @@ static int main_menu_update(Window *win, GFC_List *updates)
 		if (!element) continue;
 		if (gfc_strlcmp(element->name, "button_new_game") == 0)
 		{
-			slog("new game!");
+			game_start();
 			return 1;
 		}
 		else if (gfc_strlcmp(element->name, "button_load_game") == 0)
 		{
-			slog("load game!");
+			game_load();
 			return 1;
 		}
 		else if (gfc_strlcmp(element->name, "button_editor") == 0)
@@ -64,6 +68,7 @@ static int main_menu_update(Window *win, GFC_List *updates)
 		}
 		else if (gfc_strlcmp(element->name, "button_quit") == 0)
 		{
+			game_exit();
 			return 1;
 		}
 	}

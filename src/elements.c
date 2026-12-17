@@ -269,7 +269,7 @@ void element_update_state(Element *element)
 		{
 			if (gfc_input_mouse_left_pressed())
 			{
-				sound = gfc_sound_load("audio/button_click.wav", 30, 1);
+				sound = gfc_sound_load("defs/audio/button_click.wav", 30, 1);
 				gfc_sound_play(sound, 0, 30, -1);
 				gfc_sound_free(sound);
 				element->state = ES_ACTIVE;
@@ -277,7 +277,7 @@ void element_update_state(Element *element)
 			else if (gfc_input_mouse_right_held()) element->state = ES_ACTIVE;
 			else if (gfc_input_mouse_right_pressed())
 			{
-				sound = gfc_sound_load("audio/button_click.wav", 30, 1);
+				sound = gfc_sound_load("defs/audio/button_click.wav", 30, 1);
 				gfc_sound_play(sound, 0, 30, -1);
 				gfc_sound_free(sound);
 			}

@@ -96,6 +96,19 @@ void entity_free(Entity *self)
 	self->_inuse = 0;
 }
 
+void entity_system_clear(Entity* ignore)
+{
+	int i;
+
+	for (i = 0; i < entity_manager.entMax; i++)
+	{
+		if (&entity_manager.entityList[i] == ignore) continue;
+		if (!entity_manager.entityList[i]._inuse) continue;
+		entity_free(&entity_manager.entityList[i]);
+	}
+	slog("entities cleared");
+}
+
 void entity_system_set_level(Level *level)
 {
 	entity_manager.level = level;

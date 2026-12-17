@@ -53,6 +53,7 @@ static int _game = 0;
 static Uint32 frame_delay = 33;
 static float fps = 0;
 static Window *mainMenu, *editorMenu, *hudMenu;
+static Level *level;
 
 static void parse_arguments(int argc,char *argv[]);
 static void game_frame_delay();
@@ -69,6 +70,9 @@ void game_start()
     _game = 1;
     window_free(mainMenu);
     hudMenu = hud_menu();
+    level = level_load("levels/level_demo.json");
+    entity_system_set_level(level);
+    ai_set_player(entity_get_player());
 }
 
 void game_load()
@@ -78,6 +82,9 @@ void game_load()
     _game = 1;
     window_free(mainMenu);
     hudMenu = hud_menu();
+    level = level_load("levels/level_demo.json");
+    entity_system_set_level(level);
+    ai_set_player(entity_get_player());
 }
 
 void game_quit()
@@ -87,6 +94,10 @@ void game_quit()
     _game = 0;
     window_free(hudMenu);
     mainMenu = main_menu();
+    entity_system_clear(NULL);
+    ai_cleanup();
+    level_free(level);
+    level = NULL;
 }
 
 void game_editor_start()
@@ -101,9 +112,6 @@ void game_editor_quit()
 
 int main(int argc,char *argv[])
 {
-    // local variables
-    Level *level;
-
     // initializtion    
     parse_arguments(argc,argv);
     init_logger("gf3d.log",0);
@@ -137,11 +145,6 @@ int main(int argc,char *argv[])
 
     // main menu
     mainMenu = main_menu();
-
-    // level
-    //level = level_load("levels/test_level.json");
-    //entity_system_set_level(level);
-    //ai_set_player(entity_get_player());
 
     // main game loop    
     while(!_done)
@@ -180,6 +183,7 @@ int main(int argc,char *argv[])
 
         gf3d_vgraphics_render_end();
 
+        if (gfc_input_command_down("quit")) game_quit(); // return to main menu
         if (gfc_input_command_down("exit"))_done = 1; // exit condition
         game_frame_delay();
     }    

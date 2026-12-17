@@ -75,6 +75,12 @@ Entity *entity_new();
 */
 void entity_free(Entity *self);
 
+/*
+* @brief clean up all active entities
+* @param ignore: do not clean up this entity
+*/
+void entity_system_clear(Entity *ignore);
+
 /**
 * @brief set the current level for all entities
 * @param level the level to set
