@@ -3,5 +3,52 @@
   "terrain": "models/cube.model",
   "bounds": {"m": [-100, -100, -100], "s": [200, 200, 200]},
   "bgMusic": "defs/audio/music/music1.mp3",
-  "lightMap": "defs/light_maps/map1.json"
+  "lightMap": "defs/light_maps/map1.json",
+  "entities": 
+  [
+    {
+      "name": "player_brawler",
+      "position": [0, -90, 10]
+    },
+    {
+      "name": "pickup_health",
+      "position": [-12, -80, 10]
+    },
+    {
+      "name": "pickup_armor",
+      "position": [-6, -80, 10]
+    },
+    {
+      "name": "pickup_damage",
+      "position": [0, -80, 10]
+    },
+    {
+      "name": "pickup_speed",
+      "position": [6, -80, 10]
+    },
+    {
+      "name": "pickup_heat",
+      "position": [12, -80, 10]
+    },
+    {
+      "name": "monster_brawler",
+      "position": [-60, -50, 10]
+    },
+    {
+      "name": "monster_brute",
+      "position": [-30, -50, 10]
+    },
+    {
+      "name": "monster_grabber",
+      "position": [0, -50, 10]
+    },
+    {
+      "name": "monster_shooter",
+      "position": [30, -50, 10]
+    },
+    {
+      "name": "monster_dodger",
+      "position": [60, -50, 10]
+    }
+  ]
 }

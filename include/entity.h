@@ -112,7 +112,14 @@ void entity_get_touches(Entity *self);
 /**
 * @brief get the closest monster entity
 * @param self the entity to find the closest monster entity for
+* @return the nearest monster entity to the selected entity
 */
 Entity *entity_get_closest_monster(Entity *self);
+
+/**
+* @brief get the player entity
+* @return NULL if player not found, the player entity otherwise
+*/
+Entity *entity_get_player();
 
 #endif

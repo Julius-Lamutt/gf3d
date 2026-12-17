@@ -80,7 +80,11 @@ void ai_update()
 
 void ai_set_player(Entity *player)
 {
-	if (!player) return;
+	if (!player)
+	{
+		slog("failed to set player for ai");
+		return;
+	}
 
 	level_ai.player = player;
 }

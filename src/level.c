@@ -1,13 +1,18 @@
 #include "simple_logger.h"
 
+#include "gfc_config.h"
+
 #include "gf3d_obj_load.h"
 
 #include "draw_3d.h"
+#include "player.h"
+#include "item_pickup.h"
+#include "monster.h"
 #include "level.h"
 
 extern int __COLLISION;
 
-static void level_entity_load(Level level, SJson *ejson);
+static void level_entity_load(Level *level, SJson *ejson);
 
 Level *level_new()
 {
@@ -23,7 +28,7 @@ Level *level_new()
 
 Level *level_load(const char *filename)
 {
-	SJson *json;
+	SJson *json, *ejson;
 	const char *str;
 	Level *level;
 
@@ -103,14 +108,57 @@ Level *level_load(const char *filename)
 		level->bgMusic = gfc_sound_load_music(str);
 		if (level->bgMusic) Mix_PlayMusic(level->bgMusic, -1);
 	}
-
+	ejson = sj_object_get_value(json, "entities");
+	if (!ejson)
+	{
+		slog("failed to find list of entities to spawn for level file %s", filename);
+		sj_free(json);
+		return NULL;
+	}
 	model_set_light_map(level->lightMap);
+	level_entity_load(level, ejson);
+	sj_free(json);
 	return level;
 }
 
-static void level_entity_load(Level level, SJson *ejson)
+static void level_entity_load(Level *level, SJson *ejson)
 {
-	return;
+	int i, c;
+	GFC_Vector3D position;
+	SJson *object;
+
+	if (!level) return;
+	if (!ejson) return;
+
+	c = sj_array_get_count(ejson);
+	for (i = 0; i < c; i++)
+	{
+		const char *name;
+
+		object = sj_array_get_nth(ejson, i);
+		if (!object) continue;
+
+		name = sj_object_get_string(object, "name");
+		if (!name)
+		{
+			slog("failed to find name for entity at index %d", i);
+			continue;
+		}
+		if (!sj_object_get_vector3d(object, "position", &position))
+		{
+			slog("failed to find position for entity at index %d", i);
+			continue;
+		}
+
+		if (strncmp("player", name, 6) == 0) player_spawn(name, position);
+		else if (strncmp("pickup", name, 6) == 0) item_pickup_spawn(name, position);
+		else if (strncmp("monster", name, 7) == 0) monster_spawn(name, position);
+		else
+		{
+			slog("invalid name for entity at index %d", i);
+			continue;
+		}
+	}
 }
 
 void level_free(Level *level)

@@ -2,7 +2,7 @@
   "player":
   [
     {
-      "name": "brawler",
+      "name": "player_brawler",
       "model": "models/human.model",
       "bounds": {"m": [0, 0, 0], "s": [1.8, 1.8, 5.0]},
       "scale": [0.7, 0.7, 0.7],

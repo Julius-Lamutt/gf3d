@@ -2,35 +2,35 @@
   "item_pickup": 
   [
     {
-      "name": "health",
+      "name": "pickup_health",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
       "scale": [1.0, 1.0, 1.0],
       "color": [215, 215, 215, 255]
     },
     {
-      "name": "armor",
+      "name": "pickup_armor",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
       "scale": [1.0, 1.0, 1.0],
       "color": [100, 100, 100, 255]
     },
     {
-      "name": "damage",
+      "name": "pickup_damage",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
       "scale": [1.0, 1.0, 1.0],
       "color": [20, 215, 20, 255]
     },
     {
-      "name": "speed",
+      "name": "pickup_speed",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
       "scale": [1.0, 1.0, 1.0],
       "color": [215, 215, 20, 255]
     },
     {
-      "name": "heat",
+      "name": "pickup_heat",
       "model": "models/cube.model",
       "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
       "scale": [1.0, 1.0, 1.0],

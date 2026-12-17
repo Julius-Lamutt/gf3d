@@ -295,3 +295,15 @@ Entity *entity_get_closest_monster(Entity *self)
 	}
 	return closest;
 }
+
+Entity *entity_get_player()
+{
+	int i;
+
+	for (i = 0; i < entity_manager.entMax; i++)
+	{
+		if (!entity_manager.entityList[i]._inuse) continue;
+		if (entity_manager.entityList[i].layer == EL_PLAYER) return &entity_manager.entityList[i];
+	}
+	return NULL;
+}

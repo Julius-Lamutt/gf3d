@@ -262,8 +262,8 @@ Entity *player_spawn(const char *playerName, GFC_Vector3D position)
 		data->healthMax = healthMax;
 		data->armor = armor;
 		data->armorMax = armorMax;
-		data->heat = data->heat;
-		data->heatMax = data->heatMax;
+		data->heat = heat;
+		data->heatMax = heatMax;
 		data->cameraFollowDistance = cameraFollowDistance;
 		data->cameraRotation = cameraRotation;
 
@@ -520,23 +520,23 @@ static void player_handle_touches(Entity *self)
 		}
 		else if (other->layer == EL_ITEM)
 		{
-			if (gfc_strlcmp(other->name, "health") == 0)
+			if (gfc_strlcmp(other->name, "pickup_health") == 0)
 			{
 				if (inventory_add_item(&data->inventory, "health")) entity_free(other);
 			}
-			else if (gfc_strlcmp(other->name, "armor") == 0)
+			else if (gfc_strlcmp(other->name, "pickup_armor") == 0)
 			{
 				if (inventory_add_item(&data->inventory, "armor")) entity_free(other);
 			}
-			else if (gfc_strlcmp(other->name, "damage") == 0)
+			else if (gfc_strlcmp(other->name, "pickup_damage") == 0)
 			{
 				if (inventory_add_item(&data->inventory, "damage")) entity_free(other);
 			}
-			else if (gfc_strlcmp(other->name, "speed") == 0)
+			else if (gfc_strlcmp(other->name, "pickup_speed") == 0)
 			{
 				if (inventory_add_item(&data->inventory, "speed")) entity_free(other);
 			}
-			else if (gfc_strlcmp(other->name, "heat") == 0)
+			else if (gfc_strlcmp(other->name, "pickup_heat") == 0)
 			{
 				if (inventory_add_item(&data->inventory, "heat")) entity_free(other);
 			}

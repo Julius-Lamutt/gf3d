@@ -57,9 +57,7 @@ int main(int argc,char *argv[])
 {
     // local variables
     Window *hud;
-    Entity *player, *health, *armor, *damage, *speed, *heat, *brawler, *brute, *grabber, *shooter, *dodger;
     Level *level;
-    LightMap *lightMap;
 
     // initializtion    
     parse_arguments(argc,argv);
@@ -94,30 +92,13 @@ int main(int argc,char *argv[])
     // menu
     hud = hud_menu();
 
-    // player
-    player = player_spawn("brawler", gfc_vector3d(0, -90, 10));
-
-    // item pickups
-    health = item_pickup_spawn("health", gfc_vector3d(-12, -80, 10));
-    armor = item_pickup_spawn("armor", gfc_vector3d(-6, -80, 10));
-    damage = item_pickup_spawn("damage", gfc_vector3d(0, -80, 10));
-    speed = item_pickup_spawn("speed", gfc_vector3d(6, -80, 10));
-    heat = item_pickup_spawn("heat", gfc_vector3d(12, -80, 10));
-
-    // monsters
-    brawler = monster_spawn("brawler", gfc_vector3d(-60, -50, 10));
-    brute = monster_spawn("brute", gfc_vector3d(-30, -50, 10));
-    grabber = monster_spawn("grabber", gfc_vector3d(0, -50, 10));
-    shooter = monster_spawn("shooter", gfc_vector3d(30, -50, 10));
-    dodger = monster_spawn("dodger", gfc_vector3d(60, -50, 10));
-
     // ai init
     ai_init();
-    ai_set_player(player);
 
     // level
     level = level_load("levels/test_level.json");
     entity_system_set_level(level);
+    ai_set_player(entity_get_player());
 
     // light map
     //lightMap = light_map_load("defs/light_maps/test.json");
