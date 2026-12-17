@@ -78,6 +78,7 @@ Entity *player_spawn(const char *playerName, GFC_Vector3D position)
 	PlayerData *data;
 	Model *model;
 	GFC_Box bounds;
+	GFC_Vector3D scale;
 	GFC_Color color;
 	const char *str1, *str2;
 	Uint8 damage;
@@ -133,6 +134,12 @@ Entity *player_spawn(const char *playerName, GFC_Vector3D position)
 	if (bounds.w == 0 && bounds.h == 0 && bounds.d == 0)
 	{
 		slog("failed to load bounds for player '%s'", playerName);
+		sj_free(json);
+		return NULL;
+	}
+	if (!sj_object_get_vector3d(player, "scale", &scale))
+	{
+		slog("failed to locate scale data for player '%s'", playerName);
 		sj_free(json);
 		return NULL;
 	}
@@ -227,7 +234,7 @@ Entity *player_spawn(const char *playerName, GFC_Vector3D position)
 	self->bounds = bounds;
 	self->velocity = gfc_vector3d(0, 0, 0);
 	self->rotation = gfc_vector3d(0, 0, 135);
-	self->scale = gfc_vector3d(0.5, 0.5, 0.5);
+	self->scale = scale;
 
 	self->bounds.w = self->bounds.w * self->scale.x;
 	self->bounds.h = self->bounds.h * self->scale.y;

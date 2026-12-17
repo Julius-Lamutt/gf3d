@@ -20,6 +20,7 @@ Entity *item_pickup_spawn(const char *itemName, GFC_Vector3D position)
 	Entity *self;
 	Model *model;
 	GFC_Box bounds;
+	GFC_Vector3D scale;
 	GFC_Color color;
 	const char *str1, *str2;
 
@@ -73,6 +74,12 @@ Entity *item_pickup_spawn(const char *itemName, GFC_Vector3D position)
 		sj_free(json);
 		return NULL;
 	}
+	if (!sj_object_get_vector3d(item, "scale", &scale))
+	{
+		slog("failed to locate scale data for item pickup '%s'", itemName);
+		sj_free(json);
+		return NULL;
+	}
 	if (!sj_object_get_color_value(item, "color", &color)) color = GFC_COLOR_WHITE;
 	sj_free(json);
 
@@ -88,6 +95,7 @@ Entity *item_pickup_spawn(const char *itemName, GFC_Vector3D position)
 	self->model = model;
 	self->position = position;
 	self->bounds = bounds;
+	self->scale = scale;
 
 	self->bounds.w = self->bounds.w * self->scale.x;
 	self->bounds.h = self->bounds.h * self->scale.y;

@@ -3,8 +3,9 @@
   [
     {
       "name": "brawler",
-      "model": "models/dino.model",
-      "bounds": {"m": [0, 0, 0], "s": [4, 4, 7.5]},
+      "model": "models/human.model",
+      "bounds": {"m": [0, 0, 0], "s": [1.8, 1.8, 5.0]},
+      "scale": [0.7, 0.7, 0.7],
       "color": [255, 255, 255, 255],
       "data": 
       {

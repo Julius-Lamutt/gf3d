@@ -35,6 +35,7 @@ typedef struct Entity_S
 	Uint8			layer;
 	Model			*model;
 	GFC_Color		color;
+	int				frame;		/**animation frame*/
 
 	// Physics Data
 

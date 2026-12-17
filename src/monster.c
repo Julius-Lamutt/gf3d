@@ -48,6 +48,7 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 	MonsterAI *ai;
 	Model *model;
 	GFC_Box bounds;
+	GFC_Vector3D scale;
 	GFC_Color color;
 	const char *str1, *str2;
 	Sint32 health;
@@ -104,6 +105,12 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 		sj_free(json);
 		return NULL;
 	}
+	if (!sj_object_get_vector3d(monster, "scale", &scale))
+	{
+		slog("failed to locate scale data for monster '%s'", monsterName);
+		sj_free(json);
+		return NULL;
+	}
 	if (!sj_object_get_color_value(monster, "color", &color)) color = GFC_COLOR_WHITE;
 
 	monsterData = sj_object_get_value(monster, "data");
@@ -151,7 +158,7 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 	self->model = model;
 	self->position = position;
 	self->bounds = bounds;
-	self->scale = gfc_vector3d(2, 2, 2);
+	self->scale = scale;
 
 	self->bounds.w = self->bounds.w * self->scale.x;
 	self->bounds.h = self->bounds.h * self->scale.y;

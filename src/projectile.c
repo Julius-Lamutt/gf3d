@@ -35,6 +35,7 @@ Entity *projectile_spawn(const char *projectileName, GFC_Vector3D position, GFC_
 	ProjectileData *data;
 	Model *model;
 	GFC_Box bounds;
+	GFC_Vector3D scale;
 	GFC_Color color;
 	const char *str1, *str2;
 	float speed, gravity, fallSpeed, distanceMax;
@@ -89,6 +90,12 @@ Entity *projectile_spawn(const char *projectileName, GFC_Vector3D position, GFC_
 		sj_free(json);
 		return NULL;
 	}
+	if (!sj_object_get_vector3d(projectile, "scale", &scale))
+	{
+		slog("failed to locate scale data for projectile '%s'", projectileName);
+		sj_free(json);
+		return NULL;
+	}
 	if (!sj_object_get_color_value(projectile, "color", &color)) color = GFC_COLOR_WHITE;
 	if (!sj_object_get_value_as_float(projectile, "speed", &speed))
 	{
@@ -137,7 +144,7 @@ Entity *projectile_spawn(const char *projectileName, GFC_Vector3D position, GFC_
 	self->position = position;
 	self->bounds = bounds;
 	gfc_vector3d_scale(self->velocity, dir, speed);
-	self->scale = gfc_vector3d(0.5, 0.5, 0.5);
+	self->scale = scale;
 
 	self->bounds.w = self->bounds.w * self->scale.x;
 	self->bounds.h = self->bounds.h * self->scale.y;

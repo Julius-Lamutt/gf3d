@@ -3,8 +3,9 @@
   [
     {
       "name": "brawler",
-      "model": "models/cube.model",
-      "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
+      "model": "models/human.model",
+      "bounds": {"m": [0, 0, 0], "s": [1.8, 1.8, 5.0]},
+      "scale": [0.7, 0.7, 0.7],
       "color": [20, 20, 215, 255],
       "data": 
       {
@@ -16,8 +17,9 @@
     },
     {
       "name": "brute",
-      "model": "models/cube.model",
-      "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
+      "model": "models/human.model",
+      "bounds": {"m": [0, 0, 0], "s": [2.0, 2.0, 5.0]},
+      "scale": [0.8, 0.8, 0.8],
       "color": [215, 20, 20, 255],
       "data": 
       {
@@ -29,8 +31,9 @@
     },
     {
       "name": "grabber",
-      "model": "models/cube.model",
-      "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
+      "model": "models/human.model",
+      "bounds": {"m": [0, 0, 0], "s": [1.8, 1.8, 5.0]},
+      "scale": [0.7, 0.7, 0.7],
       "color": [20, 215, 20, 255],
       "data": 
       {
@@ -42,8 +45,9 @@
     },
     {
       "name": "dodger",
-      "model": "models/cube.model",
-      "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
+      "model": "models/human.model",
+      "bounds": {"m": [0, 0, 0], "s": [1.8, 1.8, 5.0]},
+      "scale": [0.7, 0.7, 0.7],
       "color": [215, 215, 20, 255],
       "data": 
       {
@@ -55,8 +59,9 @@
     },
     {
       "name": "shooter",
-      "model": "models/cube.model",
-      "bounds": {"m": [0, 0, 0], "s": [1, 1, 1]},
+      "model": "models/human.model",
+      "bounds": {"m": [0, 0, 0], "s": [1.8, 1.8, 5.0]},
+      "scale": [0.7, 0.7, 0.7],
       "color": [150, 20, 150, 255],
       "data": 
       {
