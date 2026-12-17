@@ -185,7 +185,7 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 	ai->_active = 1;
 	ai->moveState = AIMS_IDLE;
 	ai->dir = gfc_vector3d(0, 0, 0);
-	if (gfc_strlcmp(self->name, "shooter") == 0) ai->rangeAttack = 1;
+	if (gfc_strlcmp(self->name, "monster_shooter") == 0) ai->rangeAttack = 1;
 	else ai->rangeAttack = 0;
 
 	self->data = gfc_allocate_array(sizeof(MonsterData), 1);
@@ -228,14 +228,14 @@ static int monster_think(Entity *self)
 	// decide what to do next
 	if (ai->nextAction == AINA_ATTACK)
 	{
-		if (gfc_strlcmp(self->name, "grabber") == 0) monster_grab(self);
-		else if (gfc_strlcmp(self->name, "shooter") == 0) monster_shoot(self);
-		else if (gfc_strlcmp(self->name, "dodger") == 0) monster_dodge(self);
+		if (gfc_strlcmp(self->name, "monster_grabber") == 0) monster_grab(self);
+		else if (gfc_strlcmp(self->name, "monster_shooter") == 0) monster_shoot(self);
+		else if (gfc_strlcmp(self->name, "monster_dodger") == 0) monster_dodge(self);
 		else monster_punch(self);
 	}
 	else if (ai->nextAction == AINA_MOVE)
 	{
-		if (gfc_strlcmp(self->name, "shooter") != 0) monster_move(self);
+		if (gfc_strlcmp(self->name, "monster_shooter") != 0) monster_move(self);
 	}
 
 	// gravity
