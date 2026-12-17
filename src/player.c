@@ -233,7 +233,7 @@ Entity *player_spawn(const char *playerName, GFC_Vector3D position)
 	self->position = position;
 	self->bounds = bounds;
 	self->velocity = gfc_vector3d(0, 0, 0);
-	self->rotation = gfc_vector3d(0, 0, 135);
+	self->rotation = gfc_vector3d(0, 0, 3.14);
 	self->scale = scale;
 
 	self->bounds.w = self->bounds.w * self->scale.x;
@@ -565,6 +565,25 @@ static void player_handle_inputs(Entity *self)
 	if (gfc_input_command_down("item_down")) move.y -= 1;
 	if (gfc_input_command_down("item_left")) move.x -= 1;
 	if (gfc_input_command_down("item_right")) move.x += 1;
+
+	if (move.x == 1)
+	{
+		if (move.y == 1) self->rotation = gfc_vector3d(0, 0, 2.355);
+		else if (move.y == -1) self->rotation = gfc_vector3d(0, 0, 0.785);
+		else self->rotation = gfc_vector3d(0, 0, 1.57);
+	}
+	else if (move.x == -1)
+	{
+		if (move.y == 1) self->rotation = gfc_vector3d(0, 0, 3.925);
+		else if (move.y == -1) self->rotation = gfc_vector3d(0, 0, 5.495);
+		else self->rotation = gfc_vector3d(0, 0, 4.71);
+	}
+	else
+	{
+		if (move.y == 1) self->rotation = gfc_vector3d(0, 0, 3.14);
+		else if (move.y == -1) self->rotation = gfc_vector3d(0, 0, 0);
+	}
+
 	gfc_vector3d_normalize(&move);
 	if (data->speed_boost) gfc_vector3d_scale(move, move, 2);
 	else gfc_vector3d_scale(move, move, 0.6);
