@@ -49,6 +49,7 @@
     <ClInclude Include="..\include\ai.h" />
     <ClInclude Include="..\include\draw_2d.h" />
     <ClInclude Include="..\include\draw_3d.h" />
+    <ClInclude Include="..\include\editor_menu.h" />
     <ClInclude Include="..\include\elements.h" />
     <ClInclude Include="..\include\element_actor.h" />
     <ClInclude Include="..\include\element_button.h" />
@@ -83,6 +84,7 @@
     <ClInclude Include="..\include\items.h" />
     <ClInclude Include="..\include\item_pickup.h" />
     <ClInclude Include="..\include\level.h" />
+    <ClInclude Include="..\include\level_editor.h" />
     <ClInclude Include="..\include\light.h" />
     <ClInclude Include="..\include\main_menu.h" />
     <ClInclude Include="..\include\model.h" />
@@ -153,6 +155,7 @@
     <ClCompile Include="..\src\ai.c" />
     <ClCompile Include="..\src\draw_2d.c" />
     <ClCompile Include="..\src\draw_3d.c" />
+    <ClCompile Include="..\src\editor.c" />
     <ClCompile Include="..\src\elements.c" />
     <ClCompile Include="..\src\element_actor.c" />
     <ClCompile Include="..\src\element_button.c" />
@@ -187,6 +190,7 @@
     <ClCompile Include="..\src\items.c" />
     <ClCompile Include="..\src\item_pickup.c" />
     <ClCompile Include="..\src\level.c" />
+    <ClCompile Include="..\src\level_editor.c" />
     <ClCompile Include="..\src\light.c" />
     <ClCompile Include="..\src\main_menu.c" />
     <ClCompile Include="..\src\model.c" />

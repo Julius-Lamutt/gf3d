@@ -255,6 +255,12 @@
     <ClInclude Include="..\include\window_system.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\editor_menu.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\level_editor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\game.c">
@@ -561,6 +567,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\src\window_system.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\editor.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\level_editor.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

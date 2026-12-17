@@ -53,6 +53,7 @@ static int _game = 0;
 static Uint32 frame_delay = 33;
 static float fps = 0;
 static Window *mainMenu, *editorMenu, *hudMenu;
+static Mix_Music *menuMusic;
 static Level *level;
 
 static void parse_arguments(int argc,char *argv[]);
@@ -98,6 +99,7 @@ void game_quit()
     ai_cleanup();
     level_free(level);
     level = NULL;
+    Mix_PlayMusic(menuMusic, -1);
 }
 
 void game_editor_start()
@@ -145,6 +147,8 @@ int main(int argc,char *argv[])
 
     // main menu
     mainMenu = main_menu();
+    menuMusic = gfc_sound_load_music("defs/audio/music/music2.mp3");
+    Mix_PlayMusic(menuMusic, -1);
 
     // main game loop    
     while(!_done)
@@ -192,6 +196,7 @@ int main(int argc,char *argv[])
     slog("gf3d program end");
     exit(0);
     slog_sync();
+    Mix_FreeMusic(menuMusic);
     return 0;
 }
 
