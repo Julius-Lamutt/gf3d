@@ -123,7 +123,7 @@ static int editor_menu_update(Window *win, GFC_List *updates)
 		}
 		else if (gfc_strlcmp(element->name, "button_save") == 0)
 		{
-			//level_save(data->editor->level, "levels/editor.json");
+			level_editor_save(data->editor);
 			game_editor_quit();
 			return 1;
 		}

@@ -471,9 +471,87 @@ void level_editor_draw(LevelEditor *levelEditor)
 	}
 }
 
-void level_editor_save(LevelEditor *level_editor)
+void level_editor_save(LevelEditor *levelEditor)
 {
+	int i, c;
+	SJson *json, *array, *ejson, *temp, *box, *vec1, *vec2, *vec3;
+	LevelEnt *ent;
 
+	if (!levelEditor || !levelEditor->entList) return;
+
+	json = sj_object_new();
+	box = sj_object_new();
+
+	// skybox
+	temp = sj_new_str(levelEditor->skybox->filename);
+	sj_object_insert(json, "sky", temp);
+
+	// terrain (once again, always a cube :[
+	temp = sj_new_str("models/cube.model");
+	sj_object_insert(json, "terrain", temp);
+
+	// gfc_box to json, this is a SLOG ( get it? :] )
+	vec1 = sj_array_new();
+	temp = sj_new_int(-levelEditor->width/2);
+	sj_array_append(vec1, temp);
+	temp = sj_new_int(-levelEditor->height/2);
+	sj_array_append(vec1, temp);
+	temp = sj_new_int(-40);
+	sj_array_append(vec1, temp);
+	sj_object_insert(box, "m", vec1);
+
+	vec2 = sj_array_new();
+	temp = sj_new_int(levelEditor->width);
+	sj_array_append(vec2, temp);
+	temp = sj_new_int(levelEditor->height);
+	sj_array_append(vec2, temp);
+	temp = sj_new_int(80);
+	sj_array_append(vec2, temp);
+	sj_object_insert(box, "s", vec2);
+
+	sj_object_insert(json, "bounds", box);
+
+	// background music
+	temp = sj_new_str("defs/audio/music/music1.mp3");
+	sj_object_insert(json, "bgMusic", temp);
+
+	// light map
+	if (levelEditor->light == 1) temp = sj_new_str("defs/light_maps/map1.json");
+	else if (levelEditor->light == 2) temp = sj_new_str("defs/light_maps/map2.json");
+	else if (levelEditor->light == 3) temp = sj_new_str("defs/light_maps/map3.json");
+	else if (levelEditor->light == 4) temp = sj_new_str("defs/light_maps/map4.json");
+	else if (levelEditor->light == 5) temp = sj_new_str("defs/light_maps/map5.json");
+	sj_object_insert(json, "lightMap", temp);
+
+	// entity array
+	array = sj_array_new();
+	c = gfc_list_get_count(levelEditor->entList);
+	for (i = 0; i < c; i++)
+	{
+		ent = gfc_list_get_nth(levelEditor->entList, i);
+		if (!ent) continue;
+
+		ejson = sj_object_new();
+
+		temp = sj_new_str(ent->name);
+		sj_object_insert(ejson, "name", temp);
+
+		vec3 = sj_array_new();
+		temp = sj_new_int(ent->position.x);
+		sj_array_append(vec3, temp);
+		temp = sj_new_int(ent->position.y);
+		sj_array_append(vec3, temp);
+		temp = sj_new_int(ent->position.z);
+		sj_array_append(vec3, temp);
+		sj_object_insert(ejson, "position", vec3);
+
+		sj_array_append(array, ejson);
+	}
+	sj_object_insert(json, "entities", array);
+
+	// save file to editor world file
+	sj_save(json, "levels/level_editor.json");
+	sj_free(json);
 }
 
 void level_editor_free(LevelEditor *levelEditor)

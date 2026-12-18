@@ -86,7 +86,7 @@ void game_load()
     window_free(mainMenu);
     mainMenu = NULL;
     hudMenu = hud_menu();
-    level = level_load("levels/level_demo.json");
+    level = level_load("levels/level_editor.json");
     entity_system_set_level(level);
     ai_set_player(entity_get_player());
 }

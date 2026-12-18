@@ -1,0 +1,1 @@
+{"sky":"models/skyboxes/sky2.model","terrain":"models/cube.model","bounds":{"m":[-25,-50,-40],"s":[50,100,80]},"bgMusic":"defs/audio/music/music1.mp3","lightMap":"defs/light_maps/map2.json","entities":[{"name":"player_brawler","position":[0,0,10]},{"name":"pickup_health","position":[0,25,10]}]}
