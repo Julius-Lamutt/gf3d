@@ -1,0 +1,16 @@
+{
+  "lightMap": 
+  {
+    "dirLight":
+    {
+      "direction": [0.5, 0.5, 0.65, 0],
+      "ambient": [0.2, 0.2, 0.2, 0],
+      "diffuse": [0.8, 0.8, 0.8, 0],
+      "specular": [0.8, 0.8, 0.8, 0]
+    },
+    "pointLights": 
+    [
+      
+    ]
+  }
+}

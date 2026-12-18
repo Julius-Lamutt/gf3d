@@ -1,0 +1,82 @@
+{
+  "entities": 
+  [
+    {
+      "editorName": "Player",
+      "name": "player_brawler",
+      "model": "models/human.model",
+      "scale": [0.7, 0.7, 0.7],
+      "color": [255, 255, 255, 255]
+    },
+    {
+      "editorName": "Brawler",
+      "name": "monster_brawler",
+      "model": "models/human.model",
+      "scale": [0.7, 0.7, 0.7],
+      "color": [20, 20, 215, 255]
+    },
+    {
+      "editorName": "Brute",
+      "name": "monster_brute",
+      "model": "models/human.model",
+      "scale": [0.8, 0.8, 0.8],
+      "color": [215, 20, 20, 255]
+    },
+    {
+      "editorName": "Grabber",
+      "name": "monster_grabber",
+      "model": "models/human.model",
+      "scale": [0.7, 0.7, 0.7],
+      "color": [20, 215, 20, 255]
+    },
+    {
+      "editorName": "Dodger",
+      "name": "monster_dodger",
+      "model": "models/human.model",
+      "scale": [0.7, 0.7, 0.7],
+      "color": [215, 215, 20, 255]
+    },
+    {
+      "editorName": "Shooter",
+      "name": "monster_shooter",
+      "model": "models/human.model",
+      "scale": [0.7, 0.7, 0.7],
+      "color": [150, 20, 150, 255]
+    },
+    {
+      "editorName": "Health",
+      "name": "pickup_health",
+      "model": "models/cube.model",
+      "scale": [1.0, 1.0, 1.0],
+      "color": [215, 215, 215, 255]
+    },
+    {
+      "editorName": "Armor",
+      "name": "pickup_armor",
+      "model": "models/cube.model",
+      "scale": [1.0, 1.0, 1.0],
+      "color": [100, 100, 100, 255]
+    },
+    {
+      "editorName": "Spinach",
+      "name": "pickup_damage",
+      "model": "models/cube.model",
+      "scale": [1.0, 1.0, 1.0],
+      "color": [20, 215, 20, 255]
+    },
+    {
+      "editorName": "Stimulant",
+      "name": "pickup_speed",
+      "model": "models/cube.model",
+      "scale": [1.0, 1.0, 1.0],
+      "color": [215, 215, 20, 255]
+    },
+    {
+      "editorName": "Touriner",
+      "name": "pickup_heat",
+      "model": "models/cube.model",
+      "scale": [1.0, 1.0, 1.0],
+      "color": [20, 20, 215, 255]
+    }
+  ]
+}

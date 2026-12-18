@@ -1,0 +1,40 @@
+{
+  "window": {
+    "name": "editor_menu",
+    "elements": [
+      {
+        "name": "label_editor",
+        "type":  "label",
+        "text": "LEVEL EDITOR",
+        "style": "h1",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [510, 80, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "button_quit",
+        "type": "button",
+        "label": 
+          {
+            "text": "Leave Editor",
+            "style": "normal",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [800, 600, 290, 50],
+        "color": [220, 220, 220, 100]
+      }
+    ],
+    "background": ["images/UI/window_background.png", "256", "265"],
+    "border":  ["images/default_border.png", "400", "400"],
+    "size":  [120, 0, 1200, 720],
+    "canvas":  [0, 0, 1200, 720],
+    "bg_color":  [0, 0, 0, 0],
+    "border_color": [0, 0, 0, 0]
+  }
+}

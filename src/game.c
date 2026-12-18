@@ -23,6 +23,7 @@
 
 #include "window_system.h"
 #include "main_menu.h"
+#include "editor_menu.h"
 #include "hud_menu.h"
 
 #include "light.h"
@@ -52,7 +53,7 @@ static int _done = 0;
 static int _game = 0;
 static Uint32 frame_delay = 33;
 static float fps = 0;
-static Window *mainMenu, *editorMenu, *hudMenu;
+static Window *mainMenu = NULL, *editorMenu = NULL, *hudMenu = NULL;
 static Mix_Music *menuMusic;
 static Level *level;
 
@@ -70,6 +71,7 @@ void game_start()
 
     _game = 1;
     window_free(mainMenu);
+    mainMenu = NULL;
     hudMenu = hud_menu();
     level = level_load("levels/level_demo.json");
     entity_system_set_level(level);
@@ -82,6 +84,7 @@ void game_load()
 
     _game = 1;
     window_free(mainMenu);
+    mainMenu = NULL;
     hudMenu = hud_menu();
     level = level_load("levels/level_demo.json");
     entity_system_set_level(level);
@@ -94,6 +97,7 @@ void game_quit()
 
     _game = 0;
     window_free(hudMenu);
+    hudMenu = NULL;
     mainMenu = main_menu();
     entity_system_clear(NULL);
     ai_cleanup();
@@ -104,11 +108,19 @@ void game_quit()
 
 void game_editor_start()
 {
+    window_free(mainMenu);
+    mainMenu = NULL;
+    editorMenu = editor_menu();
+
     return;
 }
 
 void game_editor_quit()
 {
+    window_free(editorMenu);
+    editorMenu = NULL;
+    mainMenu = main_menu();
+
     return;
 }
 
@@ -180,6 +192,8 @@ int main(int argc,char *argv[])
                 entity_system_draw();
                 particles_system_draw();
             }
+
+            if (editorMenu) editor_menu_render_screen(editorMenu);
 
             //2D draws
             window_system_draw();

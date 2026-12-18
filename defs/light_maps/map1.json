@@ -11,7 +11,7 @@
     "pointLights": 
     [
       {
-        "position": [0, -90, 0, 0],
+        "position": [0, -90, 20, 0],
         "ambient": [0.2, 0.2, 0.2, 0],
         "diffuse": [1.0, 1.0, 1.0, 0],
         "specular": [1.0, 1.0, 1.0, 0],

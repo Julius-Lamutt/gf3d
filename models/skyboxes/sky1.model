@@ -1,0 +1,8 @@
+{
+    "model":
+    {
+        "obj":"models/sky/sky.obj",
+        "texture":"models/sky/sky1.png",
+        "pipeline":"sky"
+    }
+}

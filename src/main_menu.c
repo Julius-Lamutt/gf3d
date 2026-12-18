@@ -11,6 +11,7 @@ typedef struct
 extern void game_exit();
 extern void game_start();
 extern void game_load();
+extern void game_editor_start();
 
 static int main_menu_update(Window *win, GFC_List *updates);
 static int main_menu_draw(Window *win);
@@ -63,7 +64,7 @@ static int main_menu_update(Window *win, GFC_List *updates)
 		}
 		else if (gfc_strlcmp(element->name, "button_editor") == 0)
 		{
-			slog("level editor!");
+			game_editor_start();
 			return 1;
 		}
 		else if (gfc_strlcmp(element->name, "button_quit") == 0)

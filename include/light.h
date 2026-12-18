@@ -7,6 +7,7 @@
 
 typedef enum
 {
+	LIGHT_INT_NONE,
 	LIGHT_INT_1,
 	LIGHT_INT_2,
 	LIGHT_INT_3,

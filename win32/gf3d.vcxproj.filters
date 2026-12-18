@@ -569,10 +569,10 @@
     <ClCompile Include="..\src\window_system.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\editor.c">
+    <ClCompile Include="..\src\level_editor.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\level_editor.c">
+    <ClCompile Include="..\src\editor_menu.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

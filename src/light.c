@@ -169,32 +169,32 @@ void light_point_set_attenuation(PointLight *pointLight, Uint8 intensity)
 	switch (intensity)
 	{
 		case LIGHT_INT_1:
-			pointLight->intensity.y = 0.7;
-			pointLight->intensity.z = 1.8;
-			break;
-		case LIGHT_INT_2:
-			pointLight->intensity.y = 0.35;
-			pointLight->intensity.z = 0.44;
-			break;
-		case LIGHT_INT_3:
-			pointLight->intensity.y = 0.22;
-			pointLight->intensity.z = 0.20;
-			break;
-		case LIGHT_INT_4:
 			pointLight->intensity.y = 0.14;
 			pointLight->intensity.z = 0.07;
 			break;
-		case LIGHT_INT_5:
+		case LIGHT_INT_2:
 			pointLight->intensity.y = 0.09;
 			pointLight->intensity.z = 0.032;
 			break;
-		case LIGHT_INT_6:
+		case LIGHT_INT_3:
 			pointLight->intensity.y = 0.07;
 			pointLight->intensity.z = 0.017;
 			break;
-		case LIGHT_INT_7:
+		case LIGHT_INT_4:
 			pointLight->intensity.y = 0.045;
 			pointLight->intensity.z = 0.0075;
+			break;
+		case LIGHT_INT_5:
+			pointLight->intensity.y = 0.027;
+			pointLight->intensity.z = 0.0028;
+			break;
+		case LIGHT_INT_6:
+			pointLight->intensity.y = 0.022;
+			pointLight->intensity.z = 0.0019;
+			break;
+		case LIGHT_INT_7:
+			pointLight->intensity.y = 0.014;
+			pointLight->intensity.z = 0.0007;
 			break;
 		default:
 			pointLight->intensity.y = 0.7;

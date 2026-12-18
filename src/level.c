@@ -193,9 +193,9 @@ void level_draw(Level *level)
 		mat2,
 		gfc_vector3d(0, 0, 0),
 		gfc_vector3d(0, 0, 0),
-		gfc_vector3d(100, 100, 1)
+		gfc_vector3d(level->bounds.w/2, level->bounds.h/2, 1)
 	);
-	model_queue_render(level->sky, mat, GFC_COLOR_BLUE);
+	model_queue_render(level->sky, mat, GFC_COLOR_WHITE);
 	model_queue_render(level->terrain, mat2, gfc_color8(120, 120, 120, 255));
 }
 

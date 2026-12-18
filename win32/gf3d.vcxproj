@@ -155,7 +155,7 @@
     <ClCompile Include="..\src\ai.c" />
     <ClCompile Include="..\src\draw_2d.c" />
     <ClCompile Include="..\src\draw_3d.c" />
-    <ClCompile Include="..\src\editor.c" />
+    <ClCompile Include="..\src\editor_menu.c" />
     <ClCompile Include="..\src\elements.c" />
     <ClCompile Include="..\src\element_actor.c" />
     <ClCompile Include="..\src\element_button.c" />

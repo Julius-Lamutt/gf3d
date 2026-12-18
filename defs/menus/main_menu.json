@@ -34,7 +34,7 @@
         "type": "button",
         "label": 
           {
-            "text": "Coming Soon",
+            "text": "Load Game",
             "style": "normal",
             "text_color": [20, 20, 20, 250],
             "wrap":  0
@@ -50,7 +50,7 @@
         "type": "button",
         "label": 
           {
-            "text": "Coming Soon",
+            "text": "Level Editor",
             "style": "normal",
             "text_color": [20, 20, 20, 250],
             "wrap":  0
