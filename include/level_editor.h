@@ -16,6 +16,7 @@ typedef struct
 {
 	GFC_TextLine	name;
 	GFC_Vector3D	position;
+	Uint8			id;			/*number corresponding to entity's ent data*/
 } LevelEnt;
 
 typedef struct

@@ -57,42 +57,57 @@ static int editor_menu_update(Window *win, GFC_List *updates)
 	{
 		element = gfc_list_get_nth(win->elements, i);
 		if (!element) continue;
-		if (gfc_strlcmp(element->name, "label_x") == 0)
+		if (gfc_strlcmp(element->name, "label_x_val") == 0)
 		{
 			GFC_TextWord buffer;
 			_itoa((int)data->editor->position.x, &buffer, 10);
 			element_update_label(element, buffer, NULL);
 		}
-		else if (gfc_strlcmp(element->name, "label_y") == 0)
+		else if (gfc_strlcmp(element->name, "label_y_val") == 0)
 		{
 			GFC_TextWord buffer;
 			_itoa((int)data->editor->position.y, &buffer, 10);
 			element_update_label(element, buffer, NULL);
 		}
-		else if (gfc_strlcmp(element->name, "label_z") == 0)
+		else if (gfc_strlcmp(element->name, "label_z_val") == 0)
 		{
 			GFC_TextWord buffer;
 			_itoa((int)data->editor->position.z, &buffer, 10);
 			element_update_label(element, buffer, NULL);
 		}
-		else if (gfc_strlcmp(element->name, "label_width_number") == 0)
+		else if (gfc_strlcmp(element->name, "label_width_val") == 0)
 		{
 			GFC_TextWord buffer;
 			_itoa(level_editor_get_width(data->editor), &buffer, 10);
 			element_update_label(element, buffer, NULL);
 		}
-		else if (gfc_strlcmp(element->name, "label_height_number") == 0)
+		else if (gfc_strlcmp(element->name, "label_height_val") == 0)
 		{
 			GFC_TextWord buffer;
 			_itoa(level_editor_get_height(data->editor), &buffer, 10);
 			element_update_label(element, buffer, NULL);
 		}
-		else if (gfc_strlcmp(element->name, "label_entity_name") == 0)
+		else if (gfc_strlcmp(element->name, "label_entity_val") == 0)
 		{
 			EntData *entData;
 
 			entData = level_editor_get_entity(data->editor);
 			element_update_label(element, entData->editorName, NULL);
+		}
+		else if (gfc_strlcmp(element->name, "label_mode") == 0)
+		{
+			GFC_Color color;
+
+			if (data->editor->select == MSS_ENTITY)
+			{
+				color = GFC_COLOR_GREEN;
+				element_update_label(element, "ADD", &color);
+			}
+			else if (data->editor->select == MSS_ERASE)
+			{
+				color = GFC_COLOR_MAGENTA;
+				element_update_label(element, "DELETE", &color);
+			}
 		}
 	}
 
@@ -182,12 +197,12 @@ static int editor_menu_update(Window *win, GFC_List *updates)
 			level_editor_next_light(data->editor);
 			return 1;
 		}
-		else if (gfc_strlcmp(element->name, "button_left_entity") == 0)
+		else if (gfc_strlcmp(element->name, "button_previous_entity") == 0)
 		{
 			level_editor_previous_entity(data->editor);
 			return 1;
 		}
-		else if (gfc_strlcmp(element->name, "button_right_entity") == 0)
+		else if (gfc_strlcmp(element->name, "button_next_entity") == 0)
 		{
 			level_editor_next_entity(data->editor);
 			return 1;
@@ -236,7 +251,7 @@ void editor_menu_render_screen(Window *win)
 {
 	EditorMenuData *data;
 
-	if ((!win) || (!win->data)) return 0;
+	if ((!win) || (!win->data)) return;
 	data = (EditorMenuData*) win->data;
 	level_editor_draw(data->editor);
 }

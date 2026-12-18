@@ -145,9 +145,9 @@ LevelEditor *level_editor_new()
 	model_set_light_map(lightMap);
 
 	// set defaults
-	levelEditor->select = MSS_NONE;
-	levelEditor->width = levelEditor->height = 25;
-	levelEditor->position = gfc_vector3d(0, 0, 0);
+	levelEditor->select = MSS_ENTITY;
+	levelEditor->width = levelEditor->height = 50;
+	levelEditor->position = gfc_vector3d(0, 0, 5);
 	levelEditor->sky = 1;
 	levelEditor->light = 1;
 	levelEditor->ent = 0;
@@ -157,6 +157,7 @@ LevelEditor *level_editor_new()
 	levelEditor->skybox = skybox;
 	levelEditor->terrain = terrain;
 	levelEditor->lightMap = lightMap;
+	level_editor_update_camera(levelEditor);
 	return levelEditor;
 }
 
@@ -169,14 +170,19 @@ float level_editor_get_width(LevelEditor *levelEditor)
 void level_editor_increase_width(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
-	if (!(levelEditor->width >= 500)) levelEditor->width += 5;
+	if (!(levelEditor->width >= 500)) levelEditor->width += 10;
 }
 
 void level_editor_decrease_width(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
-	if (!(levelEditor->width <= 25)) levelEditor->width -= 5;
-	if (levelEditor->position.x > levelEditor->width) levelEditor->position.x = levelEditor->width;
+	if (!(levelEditor->width <= 50)) levelEditor->width -= 10;
+	if (abs(levelEditor->position.x) > levelEditor->width/2)
+	{
+		if (levelEditor->position.x < 0) levelEditor->position.x = -levelEditor->width/2;
+		else if (levelEditor->position.x > 0) levelEditor->position.x = levelEditor->width/2;
+		level_editor_update_camera(levelEditor);
+	}
 }
 
 float level_editor_get_height(LevelEditor* levelEditor)
@@ -188,14 +194,19 @@ float level_editor_get_height(LevelEditor* levelEditor)
 void level_editor_increase_height(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
-	if (!(levelEditor->height >= 500)) levelEditor->height += 5;
+	if (!(levelEditor->height >= 500)) levelEditor->height += 10;
 }
 
 void level_editor_decrease_height(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
-	if (!(levelEditor->height <= 25)) levelEditor->height -= 5;
-	if (levelEditor->position.y > levelEditor->height) levelEditor->position.y = levelEditor->height;
+	if (!(levelEditor->height <= 50)) levelEditor->height -= 10;
+	if (abs(levelEditor->position.y) > levelEditor->height/2)
+	{
+		if (levelEditor->position.y < 0) levelEditor->position.y = -levelEditor->height/2;
+		else if (levelEditor->position.y > 0) levelEditor->position.y = levelEditor->height/2;
+		level_editor_update_camera(levelEditor);
+	}
 }
 
 Uint8 level_editor_get_sky(LevelEditor *levelEditor)
@@ -293,6 +304,7 @@ void level_editor_pos_left(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
 	levelEditor->position.x -= 5;
+	if (abs(levelEditor->position.x) > levelEditor->width/2) levelEditor->position.x = -levelEditor->width/2;
 	level_editor_update_camera(levelEditor);
 }
 
@@ -300,6 +312,7 @@ void level_editor_pos_right(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
 	levelEditor->position.x += 5;
+	if (abs(levelEditor->position.x) > levelEditor->width/2) levelEditor->position.x = levelEditor->width/2;
 	level_editor_update_camera(levelEditor);
 }
 
@@ -307,6 +320,7 @@ void level_editor_pos_back(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
 	levelEditor->position.y -= 5;
+	if (abs(levelEditor->position.y) > levelEditor->height/2) levelEditor->position.y = -levelEditor->height/2;
 	level_editor_update_camera(levelEditor);
 }
 
@@ -314,6 +328,7 @@ void level_editor_pos_front(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
 	levelEditor->position.y += 5;
+	if (abs(levelEditor->position.y) > levelEditor->height/2) levelEditor->position.y = levelEditor->height/2;
 	level_editor_update_camera(levelEditor);
 }
 
@@ -321,6 +336,7 @@ void level_editor_pos_down(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
 	levelEditor->position.z -= 5;
+	if (abs(levelEditor->position.z) > 40) levelEditor->position.z = -40;
 	level_editor_update_camera(levelEditor);
 }
 
@@ -328,6 +344,7 @@ void level_editor_pos_up(LevelEditor *levelEditor)
 {
 	if (!levelEditor) return;
 	levelEditor->position.z += 5;
+	if (abs(levelEditor->position.z) > 40) levelEditor->position.z = 40;
 	level_editor_update_camera(levelEditor);
 }
 
@@ -338,8 +355,8 @@ static void level_editor_update_camera(LevelEditor *levelEditor)
 	view = gf3d_vgraphics_get_view_matrix();
 	gfc_matrix4_view(
 		*view,
+		gfc_vector3d(levelEditor->position.x, levelEditor->position.y - 10, levelEditor->position.z + 3),
 		levelEditor->position,
-		gfc_vector3d(levelEditor->position.x, levelEditor->position.y - 10, levelEditor->position.z),
 		gfc_vector3d(0, 0, 1)
 	);
 }
@@ -389,6 +406,7 @@ static void level_editor_add_entity(LevelEditor *levelEditor, EntData *data)
 	}
 	gfc_line_cpy(ent->name, data->name);
 	ent->position = levelEditor->position;
+	ent->id = levelEditor->ent;
 
 	level_editor_erase_entity(levelEditor);
 	gfc_list_append(levelEditor->entList, ent);
@@ -415,10 +433,14 @@ static void level_editor_erase_entity(LevelEditor *levelEditor)
 
 void level_editor_draw(LevelEditor *levelEditor)
 {
-	GFC_Matrix4 mat, mat2;
+	int i, c;
+	GFC_Matrix4 mat, mat2, mat3;
+	LevelEnt *ent;
+	EntData *data;
 
-	if (!levelEditor) return;
+	if (!levelEditor || !levelEditor->entList) return;
 
+	// skybox/terrain
 	gfc_matrix4_identity(mat);
 	gfc_matrix4_from_vectors(
 		mat2,
@@ -428,6 +450,25 @@ void level_editor_draw(LevelEditor *levelEditor)
 	);
 	model_queue_render(levelEditor->skybox, mat, GFC_COLOR_WHITE);
 	model_queue_render(levelEditor->terrain, mat2, gfc_color8(120, 120, 120, 255));
+
+	// entities
+	c = gfc_list_get_count(levelEditor->entList);
+	for (i = 0; i < c; i++)
+	{
+		ent = gfc_list_get_nth(levelEditor->entList, i);
+		if (!ent) continue;
+
+		data = gfc_list_get_nth(levelEditor->entData, ent->id);
+		if (!data) return;
+
+		gfc_matrix4_from_vectors(
+			mat3,
+			ent->position,
+			gfc_vector3d(0, 0, 0),
+			data->scale);
+
+		model_queue_render(data->model, mat3, data->color);
+	}
 }
 
 void level_editor_save(LevelEditor *level_editor)

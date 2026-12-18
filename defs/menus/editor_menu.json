@@ -10,7 +10,7 @@
         "text_color": [255, 255, 255, 250],
         "wrap":  "0",
         "can_focus": "0",
-        "bounds": [510, 80, 200, 20],
+        "bounds": [550, 30, 200, 20],
         "color":  [0, 0, 0, 0]
       },
       {
@@ -26,7 +26,492 @@
         "high_color": [220, 220, 220, 150],
         "press_color": [220, 100, 100, 150],
         "can_focus": "1",
-        "bounds": [800, 600, 290, 50],
+        "bounds": [620, 640, 290, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "button_save",
+        "type": "button",
+        "label": 
+        {
+            "text": "Save",
+            "style": "normal",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [940, 640, 290, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "label_x",
+        "type":  "label",
+        "text": "X: ",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [30, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "label_x_val",
+        "type":  "label",
+        "text": "0",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [60, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "button_level_left",
+        "type": "button",
+        "label": 
+        {
+            "text": "-",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [30, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "button_level_right",
+        "type": "button",
+        "label": 
+        {
+            "text": "+",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [90, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "label_y",
+        "type":  "label",
+        "text": "Y: ",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [170, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "label_y_val",
+        "type":  "label",
+        "text": "0",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [200, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "button_level_back",
+        "type": "button",
+        "label": 
+        {
+            "text": "-",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [170, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "button_level_front",
+        "type": "button",
+        "label": 
+        {
+            "text": "+",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [230, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "label_z",
+        "type":  "label",
+        "text": "Z: ",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [310, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "label_z_val",
+        "type":  "label",
+        "text": "0",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [340, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "button_level_down",
+        "type": "button",
+        "label": 
+        {
+            "text": "-",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [310, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "button_level_up",
+        "type": "button",
+        "label": 
+        {
+            "text": "+",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [370, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "label_width",
+        "type":  "label",
+        "text": "Width: ",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [950, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "label_width_val",
+        "type":  "label",
+        "text": "0",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [1040, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "button_decrease_width",
+        "type": "button",
+        "label": 
+        {
+            "text": "-",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [950, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "button_increase_width",
+        "type": "button",
+        "label": 
+        {
+            "text": "+",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1010, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "label_height",
+        "type":  "label",
+        "text": "Height: ",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [1100, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "label_height_val",
+        "type":  "label",
+        "text": "0",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [1200, 60, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "button_decrease_height",
+        "type": "button",
+        "label": 
+        {
+            "text": "-",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1100, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "button_increase_height",
+        "type": "button",
+        "label": 
+        {
+            "text": "+",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1160, 100, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "label_sky",
+        "type":  "label",
+        "text": "Skybox",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [1100, 175, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "button_previous_sky",
+        "type": "button",
+        "label": 
+        {
+            "text": "-",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1100, 215, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "button_next_sky",
+        "type": "button",
+        "label": 
+        {
+            "text": "+",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1160, 215, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "label_light",
+        "type":  "label",
+        "text": "Light Map",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [1100, 290, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "button_previous_light",
+        "type": "button",
+        "label": 
+        {
+            "text": "-",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1100, 330, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "button_next_light",
+        "type": "button",
+        "label": 
+        {
+            "text": "+",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1160, 330, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "label_entity",
+        "type":  "label",
+        "text": "Entity: ",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [1100, 410, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "label_entity_val",
+        "type":  "label",
+        "text": "0",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [1100, 440, 200, 20],
+        "color":  [0, 0, 0, 0]
+      },
+      {
+        "name": "button_previous_entity",
+        "type": "button",
+        "label": 
+        {
+            "text": "-",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1100, 480, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "button_next_entity",
+        "type": "button",
+        "label": 
+        {
+            "text": "+",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1160, 480, 50, 50],
+        "color": [220, 220, 220, 100]
+      },
+      {
+        "name": "label_mode",
+        "type":  "label",
+        "text": "0",
+        "style": "normal",
+        "text_color": [255, 255, 255, 250],
+        "wrap":  "0",
+        "can_focus": "0",
+        "bounds": [30, 160, 200, 20],
+        "color":  [220, 220, 220, 250]
+      },
+      {
+        "name": "button_entity",
+        "type": "button",
+        "label": 
+        {
+            "text": "",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [50, 220, 50, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1100, 560, 50, 50],
+        "color": [20, 220, 20, 100]
+      },
+      {
+        "name": "button_eraser",
+        "type": "button",
+        "label": 
+        {
+            "text": "",
+            "style": "h1",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 50, 50, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [1160, 560, 50, 50],
+        "color": [220, 20, 20, 100]
+      },
+      {
+        "name": "button_selection",
+        "type": "button",
+        "label": 
+        {
+            "text": "Place/Delete",
+            "style": "normal",
+            "text_color": [20, 20, 20, 250],
+            "wrap":  0
+        },
+        "high_color": [220, 220, 220, 150],
+        "press_color": [220, 100, 100, 150],
+        "can_focus": "1",
+        "bounds": [120, 640, 290, 50],
         "color": [220, 220, 220, 100]
       }
     ],
