@@ -14,6 +14,62 @@
       "startFrame": 1,
       "endFrame": 5,
       "frameRate": 0.18
+    },
+    {
+      "action": "leftKick",
+      "type": "pass",
+      "startFrame": 5,
+      "endFrame": 8,
+      "frameRate": 0.18
+    },
+    {
+      "action": "jab",
+      "type": "pass",
+      "startFrame": 8,
+      "endFrame": 11,
+      "frameRate": 0.18
+    },
+    {
+      "action": "cross",
+      "type": "pass",
+      "startFrame": 11,
+      "endFrame": 14,
+      "frameRate": 0.18
+    },
+    {
+      "action": "knee",
+      "type": "pass",
+      "startFrame": 14,
+      "endFrame": 17,
+      "frameRate": 0.18
+    },
+    {
+      "action": "hook",
+      "type": "pass",
+      "startFrame": 17,
+      "endFrame": 20,
+      "frameRate": 0.18
+    },
+    {
+      "action": "rightKick",
+      "type": "pass",
+      "startFrame": 20,
+      "endFrame": 23,
+      "frameRate": 0.18
+    },
+    {
+      "action": "grab",
+      "type": "loop",
+      "startFrame": 23,
+      "endFrame": 23,
+      "frameRate": 0.18
+    },
+    {
+      "action": "throw",
+      "type": "pass",
+      "startFrame": 24,
+      "endFrame": 26,
+      "frameRate": 0.18
     }
   ]
 }

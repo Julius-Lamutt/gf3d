@@ -14,6 +14,8 @@
 #include "monster.h"
 #include "player.h"
 
+extern int __COLLISION;
+
 typedef struct
 {
 	// hud/basic data
@@ -418,10 +420,20 @@ static int player_update(Entity *self)
 
 static int player_draw(Entity *self)
 {
+	GFC_Matrix4 mat = {0};
+
 	if (!self) return 0;
 
-	//self->model = animation_get_frame((int)self->frame);
-	return 0;
+	if (__COLLISION) draw_3d_cube_outline(self->bounds, GFC_COLOR_MAGENTA);
+
+	gfc_matrix4_from_vectors(
+		mat,
+		self->position,
+		self->rotation,
+		self->scale);
+
+	model_queue_render(animation_get_frame((int)self->frame), mat, self->color);
+	return 1;
 }
 
 void player_damage(Entity *self, Uint32 damage)
