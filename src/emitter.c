@@ -166,6 +166,23 @@ void emitter_free(Emitter *emitter)
 	emitter->_inuse = 0;
 }
 
+void emitter_change_position(Emitter *emitter, GFC_Vector3D position)
+{
+	int i, c;
+	Particles *particles;
+
+	if (!emitter || !emitter->particlesList) return;
+
+	c = gfc_list_get_count(emitter->particlesList);
+	for (i = 0; i < c; i++)
+	{
+		particles = gfc_list_get_nth(emitter->particlesList, i);
+		if (!particles) continue;
+
+		particles->startPosition = particles->position = position;
+	}
+}
+
 void emitter_activate_particles(Emitter *emitter, Uint8 actType)
 {
 	int i, c;

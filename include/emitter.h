@@ -42,6 +42,8 @@ Emitter *emitter_load(const char *filename);
 */
 void emitter_free(Emitter *emitter);
 
+void emitter_change_position(Emitter *emitter, GFC_Vector3D position);
+
 /*
 * @brief activate all particle groups the emitter has access to
 * @param emitter the emitter to activate the particle groups for

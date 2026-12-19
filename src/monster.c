@@ -7,6 +7,7 @@
 
 #include "ai.h"
 #include "projectile.h"
+#include "emitter.h"
 #include "monster.h"
 
 typedef struct
@@ -17,6 +18,7 @@ typedef struct
 	float				walkSpeed;		
 	float				runSpeed;		
 	Uint8				dodgeLeft;		/**<whether to dodge left or right*/
+	Emitter				*shootEffect;	/**<shoot effect emmiter*/
 } MonsterData;
 
 // monster entity functions
@@ -197,6 +199,7 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 		data->walkSpeed = walkSpeed;
 		data->runSpeed = runSpeed;
 		data->dodgeLeft = 0;
+		data->shootEffect = emitter_load("defs/emitters/projectile.json");
 		data->ai = ai;
 	}
 	else
@@ -275,6 +278,9 @@ static int monster_update(Entity *self)
 	self->bounds.y = self->position.y - 0.5 * self->bounds.h;
 	self->bounds.z = self->position.z - 0.5 * self->bounds.d;
 
+	// update emitters
+	if (data->shootEffect) emitter_change_position(data->shootEffect, self->position);
+
 	// update monster ai
 	ai_update_monster(data->ai, self->position);
 
@@ -295,6 +301,7 @@ static void monster_free(Entity *self)
 	if (!self || !self->data) return;
 	data = (MonsterData*) self->data;
 
+	if (data->shootEffect) emitter_free(data->shootEffect);
 	if (data->ai)
 	{
 		ai = (MonsterAI*) data->ai;
@@ -378,6 +385,8 @@ static void monster_shoot(Entity *self)
 
 	if (!data->ai) return;
 	ai = (MonsterAI*) data->ai;
+
+	emitter_activate_particles(data->shootEffect, EAT_ONCE);
 
 	sound = gfc_sound_load("defs/audio/gunshot.wav", 1, 1);
 	gfc_sound_play(sound, 0, 20, -1);

@@ -1,6 +1,7 @@
 #include "simple_logger.h"
 
 #include "gfc_color.h"
+
 #include "model.h"
 #include "draw_3d.h"
 #include "level.h"

@@ -76,6 +76,7 @@ void game_start()
     hudMenu = hud_menu();
     level = level_load("levels/level_demo.json");
     entity_system_set_level(level);
+    ai_init();
     ai_set_player(entity_get_player());
 }
 
@@ -89,6 +90,7 @@ void game_load()
     hudMenu = hud_menu();
     level = level_load("levels/level_editor.json");
     entity_system_set_level(level);
+    ai_init();
     ai_set_player(entity_get_player());
 }
 
@@ -149,10 +151,9 @@ int main(int argc,char *argv[])
     draw_2d_init();
     draw_3d_init();
     window_system_init(64);
-    entity_system_init(1024);
     emitter_init(40);
+    entity_system_init(1024);
     items_init("defs/items.json");
-    ai_init();
     
     // game init
     srand(SDL_GetTicks());

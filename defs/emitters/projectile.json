@@ -1,0 +1,12 @@
+{
+  "emitter": 
+  {
+     "particlesList": 
+     [
+       {
+         "particles": "defs/particles/shoot1.particles",
+         "position": [0, 0, 0]
+       }
+     ]
+  }
+}
