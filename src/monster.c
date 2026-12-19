@@ -6,9 +6,13 @@
 #include "gfc_audio.h"
 
 #include "ai.h"
+#include "draw_3d.h"
 #include "projectile.h"
 #include "emitter.h"
+#include "animation.h"
 #include "monster.h"
+
+extern int __COLLISION;
 
 typedef struct
 {
@@ -19,6 +23,7 @@ typedef struct
 	float				runSpeed;		
 	Uint8				dodgeLeft;		/**<whether to dodge left or right*/
 	Emitter				*shootEffect;	/**<shoot effect emmiter*/
+	GFC_ActionList		*actions;
 } MonsterData;
 
 // monster entity functions
@@ -200,6 +205,7 @@ Entity *monster_spawn(const char *monsterName, GFC_Vector3D position)
 		data->runSpeed = runSpeed;
 		data->dodgeLeft = 0;
 		data->shootEffect = emitter_load("defs/emitters/projectile.json");
+		data->actions = gfc_action_list_load("defs/actions/player_actions.json");
 		data->ai = ai;
 	}
 	else
@@ -240,6 +246,7 @@ static int monster_think(Entity *self)
 	{
 		if (gfc_strlcmp(self->name, "monster_shooter") != 0) monster_move(self);
 	}
+	else self->frame = 1;
 
 	// gravity
 	self->velocity.z = -0.125;
@@ -289,8 +296,20 @@ static int monster_update(Entity *self)
 
 static int monster_draw(Entity *self)
 {
+	GFC_Matrix4 mat = {0};
+
 	if (!self) return 0;
-	return 0;
+
+	if (__COLLISION) draw_3d_cube_outline(self->bounds, GFC_COLOR_MAGENTA);
+
+	gfc_matrix4_from_vectors(
+		mat,
+		self->position,
+		self->rotation,
+		self->scale);
+
+	model_queue_render(animation_get_frame((int)self->frame), mat, self->color);
+	return 1;
 }
 
 static void monster_free(Entity *self)
@@ -302,6 +321,7 @@ static void monster_free(Entity *self)
 	data = (MonsterData*) self->data;
 
 	if (data->shootEffect) emitter_free(data->shootEffect);
+	if (data->actions) gfc_action_list_free(data->actions);
 	if (data->ai)
 	{
 		ai = (MonsterAI*) data->ai;
@@ -314,6 +334,7 @@ static void monster_move(Entity *self)
 {
 	MonsterData *data;
 	MonsterAI *ai;
+	GFC_Action *action;
 
 	if (!self || !self->data) return;
 	data = (MonsterData*) self->data;
@@ -327,6 +348,8 @@ static void monster_move(Entity *self)
 		return;
 
 	case AIMS_WALK:
+		action = gfc_action_list_get_action(data->actions, "walk");
+		gfc_action_next_frame(action, &self->frame);
 		gfc_vector3d_scale(self->velocity, ai->dir, data->walkSpeed);
 		break;
 
@@ -340,12 +363,16 @@ static void monster_punch(Entity *self)
 	MonsterData *data;
 	MonsterAI *ai;
 	GFC_Sound *sound;
+	GFC_Action *action;
 
 	if (!self || !self->data) return;
 	data = (MonsterData*) self->data;
 
 	if (!data->ai) return;
 	ai = (MonsterAI*) data->ai;
+
+	action = gfc_action_list_get_action(data->actions, "jab");
+	gfc_action_next_frame(action, &self->frame);
 
 	sound = gfc_sound_load("defs/audio/punch.mp3", 1, 1);
 	gfc_sound_play(sound, 0, 30, -1);
@@ -359,12 +386,16 @@ static void monster_grab(Entity *self)
 	MonsterData *data;
 	MonsterAI *ai;
 	GFC_Sound *sound;
+	GFC_Action *action;
 
 	if (!self || !self->data) return;
 	data = (MonsterData*) self->data;
 
 	if (!data->ai) return;
 	ai = (MonsterAI*) data->ai;
+
+	action = gfc_action_list_get_action(data->actions, "grab");
+	gfc_action_next_frame(action, &self->frame);
 
 	sound = gfc_sound_load("defs/audio/grab.mp3", 1, 1);
 	gfc_sound_play(sound, 0, 100, -1);
@@ -378,6 +409,7 @@ static void monster_shoot(Entity *self)
 	MonsterData *data;
 	MonsterAI *ai;
 	GFC_Sound *sound;
+	GFC_Action *action;
 	GFC_Vector3D position = {0}, offset = {0};
 
 	if (!self || !self->data) return;
@@ -387,6 +419,9 @@ static void monster_shoot(Entity *self)
 	ai = (MonsterAI*) data->ai;
 
 	emitter_activate_particles(data->shootEffect, EAT_ONCE);
+
+	action = gfc_action_list_get_action(data->actions, "throw");
+	gfc_action_next_frame(action, &self->frame);
 
 	sound = gfc_sound_load("defs/audio/gunshot.wav", 1, 1);
 	gfc_sound_play(sound, 0, 20, -1);

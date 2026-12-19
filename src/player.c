@@ -7,6 +7,7 @@
 
 #include "gf3d_vgraphics.h"
 
+#include "draw_3d.h"
 #include "animation.h"
 #include "hud_menu.h"
 #include "inventory.h"

@@ -20,42 +20,42 @@
       "type": "pass",
       "startFrame": 5,
       "endFrame": 8,
-      "frameRate": 0.18
+      "frameRate": 0.10
     },
     {
       "action": "jab",
       "type": "pass",
       "startFrame": 8,
       "endFrame": 11,
-      "frameRate": 0.18
+      "frameRate": 0.10
     },
     {
       "action": "cross",
       "type": "pass",
       "startFrame": 11,
       "endFrame": 14,
-      "frameRate": 0.18
+      "frameRate": 0.10
     },
     {
       "action": "knee",
       "type": "pass",
       "startFrame": 14,
       "endFrame": 17,
-      "frameRate": 0.18
+      "frameRate": 0.10
     },
     {
       "action": "hook",
       "type": "pass",
       "startFrame": 17,
       "endFrame": 20,
-      "frameRate": 0.18
+      "frameRate": 0.10
     },
     {
       "action": "rightKick",
       "type": "pass",
       "startFrame": 20,
       "endFrame": 23,
-      "frameRate": 0.18
+      "frameRate": 0.10
     },
     {
       "action": "grab",
@@ -69,7 +69,7 @@
       "type": "pass",
       "startFrame": 24,
       "endFrame": 26,
-      "frameRate": 0.18
+      "frameRate": 0.10
     }
   ]
 }

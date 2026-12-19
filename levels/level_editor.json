@@ -1,1 +1,1 @@
-{"sky":"models/skyboxes/sky1.model","terrain":"models/cube.model","bounds":{"m":[-25,-25,-40],"s":[50,50,80]},"bgMusic":"defs/audio/music/music1.mp3","lightMap":"defs/light_maps/map4.json","entities":[{"name":"player_brawler","position":[0,0,5]},{"name":"pickup_heat","position":[-10,0,5]}]}
+{"sky":"models/skyboxes/sky2.model","terrain":"models/cube.model","bounds":{"m":[-25,-50,-40],"s":[50,100,80]},"bgMusic":"defs/audio/music/music1.mp3","lightMap":"defs/light_maps/map1.json","entities":[{"name":"player_brawler","position":[0,0,5]}]}
