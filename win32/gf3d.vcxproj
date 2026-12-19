@@ -47,6 +47,7 @@
     <ClInclude Include="..\gfc\simple_json\include\simple_json_value.h" />
     <ClInclude Include="..\gfc\simple_logger\include\simple_logger.h" />
     <ClInclude Include="..\include\ai.h" />
+    <ClInclude Include="..\include\animation.h" />
     <ClInclude Include="..\include\draw_2d.h" />
     <ClInclude Include="..\include\draw_3d.h" />
     <ClInclude Include="..\include\editor_menu.h" />
@@ -153,6 +154,7 @@
     <ClCompile Include="..\gfc\src\physfs_platform_windows.c" />
     <ClCompile Include="..\gfc\src\physfs_unicode.c" />
     <ClCompile Include="..\src\ai.c" />
+    <ClCompile Include="..\src\animation.c" />
     <ClCompile Include="..\src\draw_2d.c" />
     <ClCompile Include="..\src\draw_3d.c" />
     <ClCompile Include="..\src\editor_menu.c" />

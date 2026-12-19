@@ -1,0 +1,4 @@
+Persona Reminder For Animations
+
+Idle: 1
+Walking: 1234

@@ -1,11 +1,13 @@
 #include "simple_logger.h"
 
+#include "gfc_actions.h"
 #include "gfc_text.h"
 #include "gfc_input.h"
 #include "gfc_config.h"
 
 #include "gf3d_vgraphics.h"
 
+#include "animation.h"
 #include "hud_menu.h"
 #include "inventory.h"
 #include "level.h"
@@ -38,6 +40,7 @@ typedef struct
 
 	// actions
 
+	GFC_ActionList	*actions;
 	Uint8			attack_disabled;
 	Uint32			attack_start;
 	Uint8			punch;
@@ -267,6 +270,8 @@ Entity *player_spawn(const char *playerName, GFC_Vector3D position)
 		data->cameraFollowDistance = cameraFollowDistance;
 		data->cameraRotation = cameraRotation;
 
+		data->actions = gfc_action_list_load("defs/actions/player_actions.json");
+
 		inventory_init(&data->inventory);
 		inventory_load_data(&data->inventory, "defs/inventory_data.json");
 	}
@@ -288,6 +293,7 @@ static void player_free(Entity *self)
 	data = (PlayerData*)self->data;
 	if (data)
 	{
+		if (data->actions) gfc_action_list_free(data->actions);
 		if (&data->inventory)
 		{
 			inventory_purge_data("defs/inventory_data.json");
@@ -414,6 +420,7 @@ static int player_draw(Entity *self)
 {
 	if (!self) return 0;
 
+	self->model = animation_get_frame((int)self->frame);
 	return 0;
 }
 
@@ -556,6 +563,7 @@ static void player_handle_inputs(Entity *self)
 {
 	PlayerData *data;
 	GFC_Vector3D move = {0};
+	GFC_Action *action;
 
 	if ((!self) || (!self->data)) return;
 	data = (PlayerData*) self->data;
@@ -565,6 +573,17 @@ static void player_handle_inputs(Entity *self)
 	if (gfc_input_command_down("item_down")) move.y -= 1;
 	if (gfc_input_command_down("item_left")) move.x -= 1;
 	if (gfc_input_command_down("item_right")) move.x += 1;
+
+	if (gfc_vector3d_compare(move, gfc_vector3d(0, 0, 0)))
+	{
+		action = gfc_action_list_get_action(data->actions, "idle");
+		gfc_action_next_frame(action, &self->frame);
+	}
+	else
+	{
+		action = gfc_action_list_get_action(data->actions, "walk");
+		gfc_action_next_frame(action, &self->frame);
+	}
 
 	if (move.x == 1)
 	{

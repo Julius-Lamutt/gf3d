@@ -26,6 +26,7 @@
 #include "editor_menu.h"
 #include "hud_menu.h"
 
+#include "animation.h"
 #include "light.h"
 #include "items.h"
 #include "model.h"
@@ -144,6 +145,7 @@ int main(int argc,char *argv[])
     gf2d_actor_init(1000);
 
     // resource manager init
+    animation_init();
     draw_2d_init();
     draw_3d_init();
     window_system_init(64);
