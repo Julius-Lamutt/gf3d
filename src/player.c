@@ -17,6 +17,18 @@
 
 extern int __COLLISION;
 
+typedef enum
+{
+	PCI_NONE,
+	PCI_JAB,
+	PCI_CROSS,
+	PCI_KNEE,
+	PCI_HOOK,
+	PCI_RIGHTKICKCOMBO,
+	PCI_LEFTKICK,
+	PCI_LEFTKICKCOMBO
+} PlayerComboInput;
+
 typedef struct
 {
 	// hud/basic data
@@ -44,6 +56,8 @@ typedef struct
 	// actions
 
 	GFC_ActionList	*actions;
+	Uint32			combo;
+	Uint32			last_combo_input;
 	Uint8			attack_disabled;
 	Uint32			attack_start;
 	Uint8			punch;
@@ -65,7 +79,11 @@ static void player_free(Entity *self);
 // player actions
 
 static void player_punch(Entity *self);
+static void player_cross(Entity *self);
+static void player_hook(Entity *self);
 static void player_kick(Entity *self);
+static void player_knee(Entity *self);
+static void player_kick_right(Entity *self);
 static void player_special_punch(Entity *self);
 static void player_attack(Entity *self);
 
@@ -273,6 +291,7 @@ Entity *player_spawn(const char *playerName, GFC_Vector3D position)
 		data->heatMax = heatMax;
 		data->cameraFollowDistance = cameraFollowDistance;
 		data->cameraRotation = cameraRotation;
+		data->combo = PCI_NONE;
 
 		data->actions = gfc_action_list_load("defs/actions/player_actions.json");
 
@@ -485,6 +504,40 @@ static void player_punch(Entity *self)
 	gfc_sound_free(sound);
 }
 
+static void player_cross(Entity *self)
+{
+	PlayerData *data;
+	GFC_Sound *sound;
+	GFC_Action *action;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	action = gfc_action_list_get_action(data->actions, "cross");
+	gfc_action_next_frame(action, &self->frame);
+
+	sound = gfc_sound_load("defs/audio/punch.mp3", 0.4, 2);
+	gfc_sound_play(sound, 0, 15, -1);
+	gfc_sound_free(sound);
+}
+
+static void player_hook(Entity *self)
+{
+	PlayerData *data;
+	GFC_Sound *sound;
+	GFC_Action *action;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	action = gfc_action_list_get_action(data->actions, "hook");
+	gfc_action_next_frame(action, &self->frame);
+
+	sound = gfc_sound_load("defs/audio/punch.mp3", 0.4, 2);
+	gfc_sound_play(sound, 0, 15, -1);
+	gfc_sound_free(sound);
+}
+
 static void player_kick(Entity *self)
 {
 	PlayerData *data;
@@ -502,13 +555,51 @@ static void player_kick(Entity *self)
 	gfc_sound_free(sound);
 }
 
+static void player_knee(Entity *self)
+{
+	PlayerData *data;
+	GFC_Sound *sound;
+	GFC_Action *action;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	action = gfc_action_list_get_action(data->actions, "knee");
+	gfc_action_next_frame(action, &self->frame);
+
+	sound = gfc_sound_load("defs/audio/punch.mp3", 0.4, 2);
+	gfc_sound_play(sound, 0, 15, -1);
+	gfc_sound_free(sound);
+}
+
+static void player_kick_right(Entity *self)
+{
+	PlayerData *data;
+	GFC_Sound *sound;
+	GFC_Action *action;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	action = gfc_action_list_get_action(data->actions, "rightKick");
+	gfc_action_next_frame(action, &self->frame);
+
+	sound = gfc_sound_load("defs/audio/punch.mp3", 0.4, 2);
+	gfc_sound_play(sound, 0, 15, -1);
+	gfc_sound_free(sound);
+}
+
 static void player_special_punch(Entity *self)
 {
 	PlayerData *data;
 	GFC_Sound *sound;
+	GFC_Action *action;
 
 	if ((!self) || !(self->data)) return;
 	data = (PlayerData*) self->data;
+
+	action = gfc_action_list_get_action(data->actions, "hook");
+	gfc_action_next_frame(action, &self->frame);
 
 	sound = gfc_sound_load("defs/audio/punch.mp3", 0.8, 2);
 	gfc_sound_play(sound, 0, 30, -1);
@@ -609,12 +700,12 @@ static void player_handle_inputs(Entity *self)
 	if (gfc_input_command_down("item_left")) move.x -= 1;
 	if (gfc_input_command_down("item_right")) move.x += 1;
 
-	if (!data->attack_disabled && gfc_vector3d_compare(move, gfc_vector3d(0, 0, 0)))
+	if (data->combo == PCI_NONE && gfc_vector3d_compare(move, gfc_vector3d(0, 0, 0)))
 	{
 		action = gfc_action_list_get_action(data->actions, "idle");
 		gfc_action_next_frame(action, &self->frame);
 	}
-	else if (!data->attack_disabled)
+	else if (data->combo == PCI_NONE)
 	{
 		action = gfc_action_list_get_action(data->actions, "walk");
 		gfc_action_next_frame(action, &self->frame);
@@ -705,26 +796,74 @@ static void player_handle_inputs(Entity *self)
 	}
 
 	// check attack
-	if (gfc_input_command_down("punch"))
+	if (gfc_input_command_pressed("punch") && !data->attack_disabled)
 	{
-		if (!data->attack_disabled)
+		if (SDL_GetTicks() - data->last_combo_input < 400)
 		{
-			data->attack_start = SDL_GetTicks();
-			data->attack_disabled = 1;
+			if (data->combo == PCI_JAB) data->combo = PCI_CROSS;
+			else if (data->combo == PCI_CROSS) data->combo = PCI_HOOK;
+		}
+		else data->combo = PCI_JAB;
+
+		data->last_combo_input = SDL_GetTicks();
+
+		if (data->combo == PCI_JAB)
+		{
 			data->punch = 1;
 			player_punch(self);
 		}
-	}
-	if (gfc_input_command_down("kick"))
-	{
-		if (!data->attack_disabled)
+		else if (data->combo == PCI_CROSS)
 		{
-			data->attack_start = SDL_GetTicks();
-			data->attack_disabled = 1;
 			data->punch = 1;
-			player_kick(self);
+			player_cross(self);
+		}
+		else if (data->combo == PCI_HOOK)
+		{
+			data->punch = 1;
+			player_hook(self);
 		}
 	}
+	if (gfc_input_command_pressed("kick") && !data->attack_disabled)
+	{
+		if (SDL_GetTicks() - data->last_combo_input < 400)
+		{
+			if (data->combo == PCI_LEFTKICK) data->combo = PCI_LEFTKICKCOMBO;
+			else if (data->combo == PCI_CROSS) data->combo = PCI_KNEE;
+			else if (data->combo == PCI_HOOK) data->combo = PCI_RIGHTKICKCOMBO;
+		}
+		else data->combo = PCI_LEFTKICK;
+
+		data->last_combo_input = SDL_GetTicks();
+
+		if (data->combo == PCI_LEFTKICK)
+		{
+			player_kick(self);
+			data->punch = 1;
+		}
+		else if (data->combo == PCI_LEFTKICKCOMBO)
+		{
+			player_kick_right(self);
+			data->punch = 1;
+		}
+		else if (data->combo == PCI_KNEE)
+		{
+			player_knee(self);
+			data->punch = 1;
+		}
+		else if (data->combo == PCI_RIGHTKICKCOMBO)
+		{
+			player_kick_right(self);
+			data->punch = 1;
+		}
+	}
+
+	if (SDL_GetTicks() - data->last_combo_input > 400 || data->combo == PCI_LEFTKICKCOMBO || data->combo == PCI_RIGHTKICKCOMBO)
+	{
+		data->combo = PCI_NONE;
+		data->attack_start = SDL_GetTicks();
+		data->attack_disabled;
+	}
+
 	if (gfc_input_command_down("special_punch") && data->heat >= 50)
 	{
 		if (!data->attack_disabled)
