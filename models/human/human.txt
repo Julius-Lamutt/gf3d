@@ -1,4 +1,12 @@
-Persona Reminder For Animations
+Personal Reminder For Animations
 
 Idle: 1
-Walking: 1234
+Walking: 1 2 3 4
+Left Kick: 5 6 7
+Jab: 8 9 10
+Cross: 11 12 13
+Knee: 14 15 16
+Hook: 17 18 19
+Right Kick: 20 21 22
+Grab: 23
+Throw: 24 25

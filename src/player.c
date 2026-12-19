@@ -420,7 +420,7 @@ static int player_draw(Entity *self)
 {
 	if (!self) return 0;
 
-	self->model = animation_get_frame((int)self->frame);
+	//self->model = animation_get_frame((int)self->frame);
 	return 0;
 }
 

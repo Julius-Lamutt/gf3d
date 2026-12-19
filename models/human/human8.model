@@ -1,0 +1,8 @@
+{
+    "model":
+    {
+        "obj":"models/human/human8.obj",
+        "texture":"models/primitives/flatwhite.png",
+        "pipeline":"model"
+    }
+}
