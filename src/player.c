@@ -65,6 +65,7 @@ static void player_free(Entity *self);
 // player actions
 
 static void player_punch(Entity *self);
+static void player_kick(Entity *self);
 static void player_special_punch(Entity *self);
 static void player_attack(Entity *self);
 
@@ -471,11 +472,32 @@ static void player_punch(Entity *self)
 {
 	PlayerData *data;
 	GFC_Sound *sound;
+	GFC_Action *action;
 
 	if ((!self) || !(self->data)) return;
 	data = (PlayerData*) self->data;
 
-	sound = gfc_sound_load("defs/audio/punch.mp3", 0.4, 1);
+	action = gfc_action_list_get_action(data->actions, "jab");
+	gfc_action_next_frame(action, &self->frame);
+
+	sound = gfc_sound_load("defs/audio/punch.mp3", 0.4, 2);
+	gfc_sound_play(sound, 0, 15, -1);
+	gfc_sound_free(sound);
+}
+
+static void player_kick(Entity *self)
+{
+	PlayerData *data;
+	GFC_Sound *sound;
+	GFC_Action *action;
+
+	if ((!self) || !(self->data)) return;
+	data = (PlayerData*) self->data;
+
+	action = gfc_action_list_get_action(data->actions, "leftKick");
+	gfc_action_next_frame(action, &self->frame);
+
+	sound = gfc_sound_load("defs/audio/punch.mp3", 0.4, 2);
 	gfc_sound_play(sound, 0, 15, -1);
 	gfc_sound_free(sound);
 }
@@ -488,7 +510,7 @@ static void player_special_punch(Entity *self)
 	if ((!self) || !(self->data)) return;
 	data = (PlayerData*) self->data;
 
-	sound = gfc_sound_load("defs/audio/punch.mp3", 0.8, 1);
+	sound = gfc_sound_load("defs/audio/punch.mp3", 0.8, 2);
 	gfc_sound_play(sound, 0, 30, -1);
 	gfc_sound_free(sound);
 }
@@ -587,12 +609,12 @@ static void player_handle_inputs(Entity *self)
 	if (gfc_input_command_down("item_left")) move.x -= 1;
 	if (gfc_input_command_down("item_right")) move.x += 1;
 
-	if (gfc_vector3d_compare(move, gfc_vector3d(0, 0, 0)))
+	if (!data->attack_disabled && gfc_vector3d_compare(move, gfc_vector3d(0, 0, 0)))
 	{
 		action = gfc_action_list_get_action(data->actions, "idle");
 		gfc_action_next_frame(action, &self->frame);
 	}
-	else
+	else if (!data->attack_disabled)
 	{
 		action = gfc_action_list_get_action(data->actions, "walk");
 		gfc_action_next_frame(action, &self->frame);
@@ -691,6 +713,16 @@ static void player_handle_inputs(Entity *self)
 			data->attack_disabled = 1;
 			data->punch = 1;
 			player_punch(self);
+		}
+	}
+	if (gfc_input_command_down("kick"))
+	{
+		if (!data->attack_disabled)
+		{
+			data->attack_start = SDL_GetTicks();
+			data->attack_disabled = 1;
+			data->punch = 1;
+			player_kick(self);
 		}
 	}
 	if (gfc_input_command_down("special_punch") && data->heat >= 50)
